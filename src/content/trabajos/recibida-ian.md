@@ -7,8 +7,6 @@ cover: "https://images.pixieset.com/137070221/fb032e53764f1b47af13e34e91b56ead-x
 credits: ""
 description: "Cobertura de recibida."
 photos:
-  - src: "https://images.pixieset.com/137070221/9b1b378a72135d8ff98c6c18937ff03a-xxlarge.JPG"
-    ratio: 1.79
   - src: "https://images.pixieset.com/137070221/f9d650d9aede80b629d7cd1cd80e1b98-xxlarge.JPG"
     ratio: 1.79
   - src: "https://images.pixieset.com/137070221/914fe3d86f613a728cfda0b82d482399-xxlarge.JPG"

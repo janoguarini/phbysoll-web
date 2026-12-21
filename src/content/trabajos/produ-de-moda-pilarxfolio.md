@@ -11,8 +11,6 @@ photos:
     ratio: 0.76
   - src: "https://images.pixieset.com/188053711/0572acc2f974a54fddaafe163cb332c3-xxlarge.jpg"
     ratio: 0.76
-  - src: "https://images.pixieset.com/188053711/8128b529fd4dab2d87a57fb43004e048-xxlarge.jpg"
-    ratio: 0.76
   - src: "https://images.pixieset.com/188053711/e5d62bd2e21d433c942f41fad9164b38-xxlarge.jpg"
     ratio: 0.75
   - src: "https://images.pixieset.com/188053711/3b2ac5f9440c37f0821f4b2bc29b0357-xxlarge.jpg"

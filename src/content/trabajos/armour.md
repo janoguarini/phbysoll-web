@@ -7,8 +7,6 @@ cover: "https://images.pixieset.com/273934821/c139f5ed9e93d9b6f4509211ff8ad0c3-x
 credits: "Modelo: @pilarxfolio"
 description: "Producción de moda nocturna con flash directo, textura urbana y vestuario de alto contraste."
 photos:
-  - src: "https://images.pixieset.com/273934821/99be927406273bbb56c4cce1316f4e3e-xxlarge.jpg"
-    ratio: 1.79
   - src: "https://images.pixieset.com/273934821/342bfb6b0f6a9963a28f3823e09608ff-xxlarge.jpg"
     ratio: 0.56
   - src: "https://images.pixieset.com/273934821/794371edd51debf228e79308dbf29c33-xxlarge.jpg"
