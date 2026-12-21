@@ -28,6 +28,7 @@ const img = await resolveImage(src, ratio);
   data-full={img.src}
   data-ratio={img.ratio}
   onload="this.classList.add('is-loaded')"
+  onerror="window.__photoFallback&&window.__photoFallback(this)"
 />
 <style>
   .photo {

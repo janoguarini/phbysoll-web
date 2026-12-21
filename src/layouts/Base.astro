@@ -54,6 +54,18 @@ const jsonLd = {
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <noscript><style>.photo{opacity:1!important}[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+    <script is:inline>
+      // Pixieset no genera todos los tamaños para todas las fotos (p. ej. las portadas no tienen -xxlarge).
+      // Si un tamaño falla, probamos el siguiente sin dejar el hueco vacío.
+      window.__photoFallback = function (img) {
+        var chain = ['cover', 'xlarge', 'large'];
+        var step = Number(img.dataset.fb || 0);
+        if (step >= chain.length || img.src.indexOf('images.pixieset.com') < 0) { img.classList.add('is-loaded'); return; }
+        img.dataset.fb = String(step + 1);
+        img.removeAttribute('srcset');
+        img.src = img.src.replace(/-(xxlarge|xlarge|large|cover)\.(\w+)$/, '-' + chain[step] + '.$2');
+      };
+    </script>
     <ClientRouter />
   </head>
   <body>
