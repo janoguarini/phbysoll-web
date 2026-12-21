@@ -1,0 +1,70 @@
+# Configuración del panel de edición (Pages CMS: https://app.pagescms.org)
+# Permite editar la web sin tocar código: cada cambio se guarda en GitHub y Cloudflare publica solo.
+
+media:
+  input: src/assets/uploads
+  output: /src/assets/uploads
+  extensions: [jpg, jpeg, png, webp, avif]
+
+content:
+  - name: trabajos
+    label: Trabajos
+    type: collection
+    path: src/content/trabajos
+    filename: "{fields.title}.md"
+    format: yaml-frontmatter
+    view:
+      fields: [title, category, order, featured]
+      primary: title
+      sort: [order, title]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - { name: title, label: Título, type: string, required: true }
+      - name: category
+        label: Categoría
+        type: select
+        required: true
+        options:
+          values: [Editorial, Campaña, Retrato, Rodajes, Eventos]
+      - { name: order, label: Orden (1 = primero), type: number, default: 99 }
+      - { name: featured, label: Destacado en el inicio, type: boolean, default: false }
+      - { name: hidden, label: Ocultar de la web, type: boolean, default: false }
+      - { name: cover, label: Foto de portada, type: image, required: true }
+      - { name: credits, label: "Créditos (ej. Modelo: @usuario)", type: string }
+      - { name: description, label: Descripción, type: text }
+      - name: photos
+        label: Fotos
+        type: object
+        list: true
+        fields:
+          - { name: src, label: Foto, type: image, required: true }
+          - { name: alt, label: Descripción breve (para Google y accesibilidad), type: string }
+          - { name: ratio, label: "Proporción (no tocar: se calcula sola para fotos subidas)", type: number, hidden: true }
+
+  - name: site
+    label: Datos del sitio
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - { name: name, label: Nombre de marca, type: string }
+      - { name: fullName, label: Nombre y apellido (opcional), type: string }
+      - { name: tagline, label: Bajada, type: string }
+      - { name: description, label: Descripción para Google, type: text }
+      - { name: location, label: Ubicación, type: string }
+      - { name: email, label: Email, type: string }
+      - { name: instagram, label: Usuario de Instagram (sin @), type: string }
+      - { name: whatsapp, label: "WhatsApp (con código de país, ej. 5491112345678)", type: string }
+      - { name: available, label: Mostrar "disponible", type: boolean }
+      - { name: availabilityText, label: Texto de disponibilidad, type: string }
+      - { name: portrait, label: Foto para "Sobre mí", type: image }
+      - { name: bio, label: Biografía, type: text }
+      - name: services
+        label: Servicios
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Servicio, type: string }
+          - { name: text, label: Descripción, type: text }

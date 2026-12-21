@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import site from '../data/site.json';
+import { getTrabajos, collaborators } from '../lib/trabajos';
+
+const trabajos = await getTrabajos();
+const collabs = collaborators(trabajos);
+const portrait = site.portrait || trabajos.find((t) => t.id === 'mas-alla-del-instante')?.data.cover || trabajos[0]?.data.cover;
+const paragraphs = site.bio.split(/\n\s*\n/).filter(Boolean);
+const categories = [...new Set(trabajos.map((t) => t.data.category))];
+---
+<Base title="Sobre mí" description={`Sobre ${site.name}: ${site.tagline.toLowerCase()} en ${site.location}.`} image={portrait}>
+  <section class="about wrap">
+    <div class="about__aside">
+      <p class="eyebrow" data-reveal>Sobre mí</p>
+      <h1 class="display about__title" data-reveal>{site.fullName || site.name}</h1>
+      {portrait && (
+        <div class="about__portrait" data-reveal>
+          <Photo src={portrait} alt={site.portrait ? `Retrato de ${site.fullName || site.name}` : `Trabajo de ${site.name}`} fit eager sizes="(max-width: 900px) 100vw, 40vw" />
+        </div>
+      )}
+    </div>
+
+    <div class="about__body">
+      <div class="about__bio" data-reveal>
+        {paragraphs.map((p, i) => <p class:list={{ lead: i === 0 }}>{p}</p>)}
+      </div>
+
+      <div class="block" data-reveal>
+        <h2 class="eyebrow">Servicios</h2>
+        <ul class="list">
+          {site.services.map((s) => (
+            <li><span class="list__title">{s.title}</span><span class="list__text">{s.text}</span></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="block" data-reveal>
+        <h2 class="eyebrow">Áreas</h2>
+        <p class="tags">{categories.join(' · ')}</p>
+      </div>
+
+      {collabs.length > 0 && (
+        <div class="block" data-reveal>
+          <h2 class="eyebrow">Colaboraciones</h2>
+          <p class="tags">
+            {collabs.map((c, i) => (
+              <>
+                <a class="link-underline" href={`https://instagram.com/${c.slice(1)}`} target="_blank" rel="noopener">{c}</a>
+                {i < collabs.length - 1 && ' · '}
+              </>
+            ))}
+          </p>
+        </div>
+      )}
+
+      <div class="block" data-reveal>
+        <a href="/contacto/" class="cta display">Trabajemos juntos <em>→</em></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about {
+    display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 6vw, 6rem);
+    padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 7rem));
+  }
+  .about__aside { position: sticky; top: calc(var(--header-h) + 1rem); align-self: start; }
+  .about__title { font-size: clamp(3.5rem, 9vw, 8rem); margin: 0.5rem 0 2rem; }
+  .about__portrait { aspect-ratio: 4 / 5; overflow: hidden; background: var(--placeholder); }
+  .about__body { padding-top: clamp(0rem, 10vw, 9rem); }
+  .about__bio p { margin: 0 0 1.25rem; color: #cfccc4; font-size: 1.05rem; max-width: 58ch; white-space: pre-line; }
+  .about__bio .lead { font-family: var(--serif); font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.2; color: var(--fg); }
+  .block { margin-top: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--line); padding-top: 1.25rem; }
+  .block h2 { margin: 0 0 1.25rem; font-weight: 400; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem; padding-block: 0.9rem; border-bottom: 1px solid var(--line); }
+  .list__title { font-family: var(--serif); font-size: 1.35rem; }
+  .list__text { color: var(--muted); font-size: 0.95rem; }
+  .tags { margin: 0; font-size: 1.05rem; line-height: 1.9; }
+  .cta { font-size: clamp(2.25rem, 5vw, 4rem); }
+  .cta em { display: inline-block; transition: transform 0.6s var(--ease); }
+  .cta:hover em { transform: translateX(0.15em); }
+  @media (max-width: 900px) {
+    .about { grid-template-columns: 1fr; }
+    .about__aside { position: static; }
+    .about__body { padding-top: 0; }
+    .list li { grid-template-columns: 1fr; gap: 0.25rem; }
+  }
+</style>

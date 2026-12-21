@@ -1,0 +1,135 @@
+---
+import site from '../data/site.json';
+const path = Astro.url.pathname;
+const links = [
+  { href: '/trabajos/', label: 'Trabajos' },
+  { href: '/sobre-mi/', label: 'Sobre mí' },
+  { href: '/contacto/', label: 'Contacto' },
+];
+const isActive = (href: string) => path.startsWith(href);
+---
+<header class="header" data-header>
+  <div class="header__inner wrap">
+    <a href="/" class="brand" aria-label={`${site.name} — inicio`}>{site.name}</a>
+    <nav class="nav" aria-label="Principal">
+      {links.map((l) => (
+        <a href={l.href} class:list={['nav__link', { 'is-active': isActive(l.href) }]}>{l.label}</a>
+      ))}
+    </nav>
+    <button class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
+      <span class="sr-only">Menú</span>
+      <span class="menu-btn__bar"></span>
+      <span class="menu-btn__bar"></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-menu>
+    <nav class="mobile-menu__nav" aria-label="Menú móvil">
+      <a href="/" class="display">Inicio</a>
+      {links.map((l) => <a href={l.href} class="display">{l.label}</a>)}
+    </nav>
+    <div class="mobile-menu__foot">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      {site.instagram && <a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener">Instagram</a>}
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: var(--header-h);
+    transition: transform 0.6s var(--ease);
+  }
+  .header.is-hidden { transform: translateY(-100%); }
+  .header__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    mix-blend-mode: difference;
+    color: #fff;
+    position: relative;
+    z-index: 2;
+  }
+  .brand {
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    font-size: 0.9rem;
+  }
+  .nav { display: flex; gap: clamp(1.25rem, 3vw, 2.5rem); }
+  .nav__link {
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    opacity: 0.7;
+    transition: opacity 0.3s var(--ease);
+  }
+  .nav__link:hover, .nav__link.is-active { opacity: 1; }
+  .menu-btn { display: none; width: 2rem; height: 2rem; position: relative; }
+  .menu-btn__bar {
+    position: absolute; left: 0.25rem; right: 0.25rem; height: 1px; background: currentColor;
+    transition: transform 0.4s var(--ease);
+  }
+  .menu-btn__bar:first-of-type { top: 0.8rem; }
+  .menu-btn__bar:last-of-type { top: 1.2rem; }
+  .menu-open .menu-btn__bar:first-of-type { transform: translateY(0.2rem) rotate(45deg); }
+  .menu-open .menu-btn__bar:last-of-type { transform: translateY(-0.2rem) rotate(-45deg); }
+
+  .mobile-menu {
+    position: fixed; inset: 0;
+    background: var(--bg);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: calc(var(--header-h) + 2rem) var(--pad) 2rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.5s var(--ease);
+    z-index: 1;
+  }
+  .menu-open .mobile-menu { opacity: 1; pointer-events: auto; }
+  .mobile-menu__nav { display: flex; flex-direction: column; gap: 0.5rem; }
+  .mobile-menu__nav a { font-size: clamp(2.75rem, 12vw, 4rem); }
+  .mobile-menu__foot { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.85rem; }
+
+  @media (max-width: 720px) {
+    .nav { display: none; }
+    .menu-btn { display: block; }
+  }
+</style>
+
+<script>
+  let lastY = 0;
+  const getHeader = () => document.querySelector<HTMLElement>('[data-header]');
+
+  // Un solo listener global de scroll (el header se re-renderiza en cada navegación).
+  window.addEventListener(
+    'scroll',
+    () => {
+      const header = getHeader();
+      const y = window.scrollY;
+      if (header) {
+        const hide = y > lastY && y > 200 && !header.classList.contains('menu-open');
+        header.classList.toggle('is-hidden', hide);
+      }
+      lastY = y;
+    },
+    { passive: true },
+  );
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') getHeader()?.querySelector<HTMLButtonElement>('[data-menu-btn]')?.dispatchEvent(new CustomEvent('menu:close'));
+  });
+
+  function init() {
+    const header = getHeader();
+    const btn = header?.querySelector<HTMLButtonElement>('[data-menu-btn]');
+    if (!header || !btn) return;
+    document.documentElement.style.overflow = '';
+    const setOpen = (open: boolean) => {
+      header.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+    };
+    btn.addEventListener('click', () => setOpen(!header.classList.contains('menu-open')));
+    btn.addEventListener('menu:close', () => setOpen(false));
+  }
+  document.addEventListener('astro:page-load', init);
+</script>

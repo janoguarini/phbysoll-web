@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Página no encontrada" noindex>
+  <section class="nf wrap">
+    <p class="eyebrow">Error 404</p>
+    <h1 class="display">Esta foto <em>no está.</em></h1>
+    <a href="/trabajos/" class="link-underline">Ver trabajos →</a>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 80svh; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; padding-top: var(--header-h); }
+  .nf h1 { font-size: clamp(3.5rem, 11vw, 9rem); }
+  .nf h1 em { color: var(--muted); }
+</style>

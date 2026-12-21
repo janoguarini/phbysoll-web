@@ -1,0 +1,132 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import { getTrabajos, url, type Trabajo } from '../../lib/trabajos';
+import { resolveImage } from '../../lib/images';
+
+export async function getStaticPaths() {
+  const all = await getTrabajos();
+  return all.map((item, i) => ({
+    params: { slug: item.id },
+    props: { item, next: all[(i + 1) % all.length], index: i, total: all.length },
+  }));
+}
+
+interface Props { item: Trabajo; next: Trabajo; index: number; total: number }
+const { item, next, index, total } = Astro.props;
+const { title, category, credits, description, cover } = item.data;
+
+// Ritmo editorial: las horizontales ocupan todo el ancho, las verticales van de a pares.
+type P = { src: string; alt: string; ratio: number };
+const photos: P[] = await Promise.all(
+  item.data.photos.map(async (p, k) => ({
+    src: p.src,
+    alt: p.alt || `${title} — foto ${k + 1}`,
+    ratio: (await resolveImage(p.src, p.ratio)).ratio,
+  })),
+);
+const rows: P[][] = [];
+let pending: P[] = [];
+for (const p of photos) {
+  if (p.ratio >= 1.15) {
+    if (pending.length) { rows.push(pending); pending = []; }
+    rows.push([p]);
+  } else {
+    pending.push(p);
+    if (pending.length === 2) { rows.push(pending); pending = []; }
+  }
+}
+if (pending.length) rows.push(pending);
+
+const metaDescription = description || `${title} — ${category} por PHBYSOLL.`;
+---
+<Base title={title} description={metaDescription} image={cover}>
+  <article class="project">
+    <header class="project__head wrap">
+      <a href="/trabajos/" class="eyebrow back link-underline">← Trabajos</a>
+      <h1 class="display project__title" data-reveal>{title}</h1>
+      <dl class="project__meta" data-reveal>
+        <div><dt class="eyebrow">Categoría</dt><dd>{category}</dd></div>
+        {credits && <div><dt class="eyebrow">Créditos</dt><dd>{credits}</dd></div>}
+        <div><dt class="eyebrow">Proyecto</dt><dd>{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</dd></div>
+      </dl>
+      {description && <p class="project__desc" data-reveal>{description}</p>}
+    </header>
+
+    <div class="project__cover" transition:name={`cover-${item.id}`}>
+      <Photo src={cover} alt={title} fit eager sizes="100vw" />
+    </div>
+
+    <div class="gallery wrap">
+      {rows.map((row) => (
+        <div class:list={['gallery__row', `is-${row.length === 1 ? (row[0].ratio >= 1.15 ? 'wide' : 'single') : 'pair'}`]} data-reveal>
+          {row.map((p) => (
+            <figure class="gallery__fig" style={`flex:${p.ratio} 1 0`} data-lightbox tabindex="0" role="button" aria-label={`Ampliar: ${p.alt}`}>
+              <Photo
+                src={p.src}
+                alt={p.alt}
+                ratio={p.ratio}
+                sizes={row.length === 2 ? '(max-width: 720px) 100vw, 50vw' : '(max-width: 720px) 100vw, 85vw'}
+              />
+            </figure>
+          ))}
+        </div>
+      ))}
+    </div>
+
+    <a href={url(next)} class="next wrap">
+      <span class="eyebrow">Siguiente proyecto</span>
+      <span class="next__row">
+        <span class="display next__title">{next.data.title}</span>
+        <span class="next__thumb"><Photo src={next.data.cover} alt="" fit sizes="240px" /></span>
+      </span>
+    </a>
+  </article>
+  <Lightbox />
+</Base>
+
+<style>
+  .project__head { padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem)); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .back { display: inline-block; margin-bottom: 1.5rem; }
+  .project__title { font-size: clamp(3.25rem, 10vw, 9.5rem); max-width: 14ch; }
+  .project__meta {
+    display: flex; flex-wrap: wrap; gap: 1rem clamp(2rem, 5vw, 4.5rem);
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+  }
+  .project__meta dt { margin-bottom: 0.3rem; }
+  .project__meta dd { margin: 0; font-size: 0.95rem; }
+  .project__desc {
+    max-width: 52ch; margin: 2rem 0 0;
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem); color: #cfccc4; line-height: 1.6;
+  }
+  .project__cover { height: min(92svh, 62vw); min-height: 420px; overflow: hidden; background: var(--placeholder); }
+
+  .gallery { display: flex; flex-direction: column; gap: var(--gap); margin-top: var(--gap); }
+  .gallery__row { display: grid; gap: var(--gap); }
+  .gallery__row.is-pair { display: flex; } /* flex proporcional a la relación de aspecto = misma altura */
+  .gallery__row.is-single { grid-template-columns: minmax(0, 560px); justify-content: center; padding-block: clamp(2rem, 6vw, 5rem); }
+  .gallery__row.is-wide { padding-inline: clamp(0rem, 6vw, 7rem); }
+  .gallery__fig { margin: 0; cursor: zoom-in; overflow: hidden; }
+  .gallery__fig :global(img) { transition: transform 1.2s var(--ease), opacity 0.8s var(--ease); }
+  .gallery__fig:hover :global(img) { transform: scale(1.015); }
+
+  .next { display: block; margin-top: clamp(6rem, 12vw, 10rem); }
+  .next .eyebrow { display: block; }
+  .next__row {
+    display: flex; justify-content: space-between; align-items: center; gap: 2rem;
+    margin-top: 1rem; border-top: 1px solid var(--line); padding-top: 1.5rem;
+  }
+  .next__title { font-size: clamp(2.5rem, 8vw, 7rem); transition: opacity 0.4s var(--ease); }
+  .next:hover .next__title { opacity: 0.7; }
+  .next__thumb { width: clamp(90px, 14vw, 220px); aspect-ratio: 4 / 5; overflow: hidden; flex-shrink: 0; }
+  .next__thumb :global(img) { transition: transform 1.2s var(--ease); }
+  .next:hover .next__thumb :global(img) { transform: scale(1.06); }
+
+  @media (max-width: 720px) {
+    .gallery__row.is-pair { flex-direction: column; }
+    .gallery__row.is-pair .gallery__fig { flex: none !important; }
+    .gallery__row.is-single { padding-block: 0; }
+    .gallery__row.is-wide { padding-inline: 0; }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import Photo from './Photo.astro';
+import { url, type Trabajo } from '../lib/trabajos';
+
+interface Props {
+  item: Trabajo;
+  index?: number;
+  sizes?: string;
+  aspect?: string;
+  eager?: boolean;
+}
+const { item, index, sizes = '(max-width: 720px) 100vw, 50vw', aspect = '4 / 5', eager = false } = Astro.props;
+const n = index !== undefined ? String(index + 1).padStart(2, '0') : null;
+---
+<a href={url(item)} class="card" data-category={item.data.category}>
+  <div class="card__media" style={`aspect-ratio:${aspect}`} transition:name={`cover-${item.id}`}>
+    <Photo src={item.data.cover} alt={item.data.title} sizes={sizes} fit eager={eager} />
+  </div>
+  <div class="card__meta">
+    <h3 class="card__title">{item.data.title}</h3>
+    <span class="card__cat">{n && <span class="card__n">{n}</span>}{item.data.category}</span>
+  </div>
+</a>
+
+<style>
+  .card { display: block; }
+  .card__media { overflow: hidden; background: var(--placeholder); }
+  .card__media :global(img) { transition: transform 1.4s var(--ease), opacity 0.8s var(--ease); }
+  .card:hover .card__media :global(img) { transform: scale(1.035); }
+  .card__meta {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    padding-top: 0.9rem;
+  }
+  .card__title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+    line-height: 1.1;
+  }
+  .card__cat {
+    flex-shrink: 0;
+    font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+  }
+  .card__n { margin-right: 0.75rem; opacity: 0.6; }
+</style>

@@ -1,0 +1,44 @@
+---
+import { resolveImage } from '../lib/images';
+
+interface Props {
+  src: string;
+  alt: string;
+  ratio?: number;
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+  fit?: boolean; // true = llena el contenedor (object-fit: cover)
+}
+const { src, alt, ratio, sizes = '100vw', eager = false, class: cls = '', fit = false } = Astro.props;
+const img = await resolveImage(src, ratio);
+---
+<img
+  src={img.src}
+  srcset={img.srcset}
+  sizes={img.srcset ? sizes : undefined}
+  width={img.width}
+  height={img.height}
+  alt={alt}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : 'auto'}
+  decoding="async"
+  class:list={['photo', cls, { 'photo--fit': fit }]}
+  style={fit ? undefined : `aspect-ratio:${img.ratio}`}
+  data-full={img.src}
+  data-ratio={img.ratio}
+  onload="this.classList.add('is-loaded')"
+/>
+<style>
+  .photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--placeholder);
+    opacity: 0;
+    transition: opacity 0.8s var(--ease);
+  }
+  .photo.is-loaded { opacity: 1; }
+  .photo--fit { height: 100%; object-fit: cover; }
+  @media (prefers-reduced-motion: reduce) { .photo { transition: none; } }
+</style>

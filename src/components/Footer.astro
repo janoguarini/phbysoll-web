@@ -1,0 +1,41 @@
+---
+import site from '../data/site.json';
+const year = new Date().getFullYear();
+---
+<footer class="footer wrap">
+  <div class="footer__cta" data-reveal>
+    <p class="eyebrow">¿Tenés un proyecto?</p>
+    <a href="/contacto/" class="footer__big display">Hablemos <em>→</em></a>
+  </div>
+  <div class="footer__row">
+    <span>© {year} {site.name}</span>
+    <div class="footer__links">
+      <a class="link-underline" href={`mailto:${site.email}`}>{site.email}</a>
+      {site.instagram && (
+        <a class="link-underline" href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener">
+          Instagram
+        </a>
+      )}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-top: clamp(6rem, 14vw, 12rem); padding-bottom: 2rem; }
+  .footer__cta { border-top: 1px solid var(--line); padding-top: 2rem; }
+  .footer__big {
+    display: inline-block;
+    font-size: clamp(3.5rem, 13vw, 11rem);
+    margin-top: 0.5rem;
+    transition: opacity 0.4s var(--ease);
+  }
+  .footer__big em { display: inline-block; transition: transform 0.6s var(--ease); }
+  .footer__big:hover em { transform: translateX(0.15em); }
+  .footer__row {
+    margin-top: clamp(3rem, 8vw, 6rem);
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    justify-content: space-between;
+    font-size: 0.8rem; color: var(--muted);
+  }
+  .footer__links { display: flex; gap: 1.5rem; }
+</style>

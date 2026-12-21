@@ -1,0 +1,113 @@
+---
+// Visor a pantalla completa para las fotos marcadas con [data-lightbox].
+---
+<div class="lb" data-lb role="dialog" aria-modal="true" aria-label="Visor de fotos" hidden>
+  <img class="lb__img" alt="" data-lb-img />
+  <button class="lb__btn lb__close" data-lb-close aria-label="Cerrar">Cerrar</button>
+  <button class="lb__btn lb__prev" data-lb-prev aria-label="Foto anterior">←</button>
+  <button class="lb__btn lb__next" data-lb-next aria-label="Foto siguiente">→</button>
+  <span class="lb__count" data-lb-count></span>
+</div>
+
+<style>
+  .lb {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(8, 8, 7, 0.97);
+    display: grid; place-items: center;
+    opacity: 0; transition: opacity 0.4s var(--ease);
+  }
+  .lb.is-open { opacity: 1; }
+  .lb[hidden] { display: none; }
+  .lb__img {
+    max-width: calc(100vw - 2 * var(--pad));
+    max-height: calc(100svh - 7rem);
+    object-fit: contain;
+    user-select: none;
+    transition: opacity 0.3s var(--ease);
+  }
+  .lb__btn {
+    position: absolute; font-size: 0.85rem; letter-spacing: 0.06em;
+    color: var(--fg); opacity: 0.7; transition: opacity 0.3s var(--ease);
+    padding: 1rem;
+  }
+  .lb__btn:hover { opacity: 1; }
+  .lb__close { top: 0.75rem; right: calc(var(--pad) - 1rem); }
+  .lb__prev, .lb__next { top: 50%; transform: translateY(-50%); font-size: 1.5rem; }
+  .lb__prev { left: calc(var(--pad) - 1rem); }
+  .lb__next { right: calc(var(--pad) - 1rem); }
+  .lb__count {
+    position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+    font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 720px) { .lb__prev, .lb__next { display: none; } }
+</style>
+
+<script>
+  function initLightbox() {
+    const lb = document.querySelector<HTMLElement>('[data-lb]');
+    if (!lb) return;
+    const img = lb.querySelector<HTMLImageElement>('[data-lb-img]')!;
+    const count = lb.querySelector<HTMLElement>('[data-lb-count]')!;
+    const photos = [...document.querySelectorAll<HTMLImageElement>('[data-lightbox] img')];
+    let i = 0;
+    let lastFocus: HTMLElement | null = null;
+
+    const show = (n: number) => {
+      i = (n + photos.length) % photos.length;
+      const p = photos[i];
+      img.src = p.dataset.full || p.currentSrc || p.src;
+      img.alt = p.alt;
+      count.textContent = `${i + 1} / ${photos.length}`;
+      // precargar vecinas
+      [i + 1, i - 1].forEach((k) => {
+        const q = photos[(k + photos.length) % photos.length];
+        if (q) new Image().src = q.dataset.full || q.src;
+      });
+    };
+    const open = (n: number) => {
+      lastFocus = document.activeElement as HTMLElement;
+      show(n);
+      lb.hidden = false;
+      requestAnimationFrame(() => lb.classList.add('is-open'));
+      document.documentElement.style.overflow = 'hidden';
+      lb.querySelector<HTMLButtonElement>('[data-lb-close]')?.focus();
+    };
+    const close = () => {
+      lb.classList.remove('is-open');
+      document.documentElement.style.overflow = '';
+      setTimeout(() => (lb.hidden = true), 300);
+      lastFocus?.focus();
+    };
+
+    photos.forEach((p, k) => {
+      const trigger = p.closest<HTMLElement>('[data-lightbox]')!;
+      trigger.addEventListener('click', () => open(k));
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(k); }
+      });
+    });
+    lb.querySelector('[data-lb-close]')!.addEventListener('click', close);
+    lb.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(i - 1));
+    lb.querySelector('[data-lb-next]')!.addEventListener('click', () => show(i + 1));
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+
+    const onKey = (e: KeyboardEvent) => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowRight') show(i + 1);
+      if (e.key === 'ArrowLeft') show(i - 1);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('astro:before-swap', () => document.removeEventListener('keydown', onKey), { once: true });
+
+    let x0: number | null = null;
+    lb.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+    lb.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+      x0 = null;
+    });
+  }
+  document.addEventListener('astro:page-load', initLightbox);
+</script>

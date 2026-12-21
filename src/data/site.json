@@ -1,0 +1,32 @@
+{
+  "name": "PHBYSOLL",
+  "fullName": "",
+  "tagline": "Fotografía de moda, editorial y retrato",
+  "description": "Portfolio de PHBYSOLL: fotografía de moda, editorial, retrato, campañas y fotografía de rodaje en Argentina.",
+  "location": "Argentina",
+  "email": "phbysoll@gmail.com",
+  "instagram": "phbysoll",
+  "whatsapp": "",
+  "available": true,
+  "availabilityText": "Disponible para producciones, books, campañas y rodajes.",
+  "bio": "Soy fotógrafa especializada en moda, editorial y retrato. Trabajo con modelos, marcas y equipos de cine para construir imágenes con identidad: luz con intención, estética cuidada y una dirección que se nota en cada toma.\n\nEsta biografía es un borrador: editala desde el panel para contar tu historia, tu forma de trabajar y con quién colaboraste.",
+  "services": [
+    {
+      "title": "Producciones de moda",
+      "text": "Editoriales de concepto: idea, moodboard, dirección y edición final."
+    },
+    {
+      "title": "Books para modelos",
+      "text": "Material profesional para agencias y portfolios, con variedad de looks y luces."
+    },
+    {
+      "title": "Campañas y marcas",
+      "text": "Imágenes de lanzamiento, lookbooks y contenido para redes de marcas de ropa."
+    },
+    {
+      "title": "Fotografía de rodaje",
+      "text": "Still y backstage para cortos, videoclips y producciones audiovisuales."
+    }
+  ],
+  "portrait": ""
+}

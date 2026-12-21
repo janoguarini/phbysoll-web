@@ -1,0 +1,211 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import site from '../data/site.json';
+import { getTrabajos, url } from '../lib/trabajos';
+
+const trabajos = await getTrabajos();
+const featured = trabajos.filter((t) => t.data.featured);
+const selected = (featured.length ? featured : trabajos).slice(0, 8);
+// El hero rota las portadas de los primeros 5 trabajos destacados.
+const slides = selected.slice(0, 5);
+// Patrón editorial: anchos alternados para que la grilla no se vea como una plantilla.
+const spans = ['wide', 'narrow low', 'narrow', 'wide low'];
+---
+<Base image={slides[0]?.data.cover}>
+  <section class="hero" data-hero>
+    <div class="hero__slides">
+      {slides.map((s, i) => (
+        <a href={url(s)} class:list={['hero__slide', { 'is-active': i === 0 }]} data-slide aria-hidden={i !== 0} tabindex={i === 0 ? 0 : -1}>
+          <Photo src={s.data.cover} alt={s.data.title} fit eager={i === 0} sizes="100vw" />
+        </a>
+      ))}
+    </div>
+    <div class="hero__shade"></div>
+    <div class="hero__content wrap">
+      <p class="eyebrow hero__eyebrow">{site.name} — Fotografía · {site.location}</p>
+      <h1 class="display hero__title">Moda, editorial <em>&amp; retrato</em></h1>
+      <div class="hero__bar">
+        <span class="hero__caption" data-caption>{slides[0]?.data.title}</span>
+        <span class="hero__count"><span data-count>01</span> / {String(slides.length).padStart(2, '0')}</span>
+      </div>
+      <div class="hero__progress" aria-hidden="true">
+        {slides.map(() => <span><i></i></span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="intro wrap">
+    <p class="eyebrow" data-reveal>Enfoque</p>
+    <p class="intro__text" data-reveal>
+      Imágenes con carácter para modelos, marcas y producciones audiovisuales. Concepto, luz y dirección
+      pensados para que cada serie tenga <em>una voz propia</em>.
+    </p>
+  </section>
+
+  <section class="selected wrap" aria-labelledby="sel-title">
+    <header class="section-head" data-reveal>
+      <h2 id="sel-title" class="eyebrow">Trabajos seleccionados</h2>
+      <a href="/trabajos/" class="link-underline section-head__all">Ver todos ({trabajos.length})</a>
+    </header>
+    <div class="selected__grid">
+      {selected.map((t, i) => (
+        <div class:list={['selected__item', spans[i % spans.length]]} data-reveal>
+          <ProjectCard item={t} index={i} sizes="(max-width: 720px) 100vw, 58vw" aspect={i % 4 === 0 || i % 4 === 3 ? '4 / 3' : '4 / 5'} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="services wrap" aria-labelledby="srv-title">
+    <h2 id="srv-title" class="eyebrow" data-reveal>Servicios</h2>
+    <ol class="services__list">
+      {site.services.map((s, i) => (
+        <li class="services__item" data-reveal>
+          <span class="services__n">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="display services__title">{s.title}</h3>
+          <p class="services__text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--placeholder); }
+  .hero__slides, .hero__slide { position: absolute; inset: 0; }
+  .hero__slide {
+    opacity: 0;
+    transition: opacity 1.6s var(--ease);
+  }
+  .hero__slide :global(img) { transform: scale(1.06); transition: transform 7s linear, opacity 0.8s var(--ease); }
+  .hero__slide.is-active { opacity: 1; z-index: 1; }
+  .hero__slide.is-active :global(img) { transform: scale(1); }
+  .hero__shade {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.1) 45%, rgba(0, 0, 0, 0.25) 100%);
+  }
+  .hero__content {
+    position: absolute; inset: auto 0 0 0; z-index: 3;
+    padding-bottom: clamp(1.5rem, 4vw, 3rem);
+    color: #fff;
+    pointer-events: none;
+  }
+  .hero__eyebrow { color: rgba(255, 255, 255, 0.75); margin: 0 0 1rem; }
+  .hero__title { font-size: clamp(3.25rem, 10.5vw, 10rem); max-width: 12ch; }
+  .hero__bar {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    display: flex; justify-content: space-between;
+    font-size: 0.8rem; letter-spacing: 0.06em;
+  }
+  .hero__caption { transition: opacity 0.5s var(--ease); }
+  .hero__count { font-variant-numeric: tabular-nums; opacity: 0.75; }
+  .hero__progress { display: flex; gap: 0.4rem; margin-top: 0.9rem; }
+  .hero__progress span { flex: 1; height: 1px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+  .hero__progress i { display: block; height: 100%; width: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+  .hero__progress span.is-done i { transform: scaleX(1); }
+  .hero__progress span.is-active i { animation: progress var(--slide-ms, 6000ms) linear forwards; }
+  @keyframes progress { to { transform: scaleX(1); } }
+
+  .intro {
+    display: grid; grid-template-columns: 1fr 3fr; gap: 2rem;
+    padding-block: clamp(5rem, 12vw, 10rem);
+  }
+  .intro__text {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(1.75rem, 3.6vw, 3.4rem);
+    line-height: 1.12;
+    max-width: 22ch;
+  }
+  .intro__text em { font-style: italic; color: var(--muted); }
+
+  .section-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 1px solid var(--line); padding-top: 1.25rem; margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+  .section-head h2 { margin: 0; font-weight: 400; }
+  .section-head__all { font-size: 0.85rem; }
+
+  .selected__grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: clamp(1rem, 3vw, 3rem);
+    row-gap: clamp(3rem, 7vw, 6rem);
+    align-items: start;
+  }
+  .selected__item.wide { grid-column: span 7; }
+  .selected__item.narrow { grid-column: span 5; }
+  .selected__item.narrow.low { margin-top: clamp(4rem, 12vw, 11rem); }
+  .selected__item.wide.low { margin-top: clamp(2rem, 6vw, 5rem); }
+
+  .services { padding-top: clamp(6rem, 14vw, 12rem); }
+  .services > h2 { margin: 0 0 1.5rem; font-weight: 400; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+  .services__list { list-style: none; margin: 0; padding: 0; }
+  .services__item {
+    display: grid; grid-template-columns: 4rem 1.4fr 1fr; gap: 1.5rem; align-items: baseline;
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .services__n { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+  .services__title { font-size: clamp(1.9rem, 4.2vw, 3.6rem); }
+  .services__text { margin: 0; color: var(--muted); max-width: 38ch; }
+
+  @media (max-width: 720px) {
+    .intro { grid-template-columns: 1fr; gap: 1rem; }
+    .selected__grid { grid-template-columns: 1fr; }
+    .selected__item.wide, .selected__item.narrow { grid-column: auto; margin-top: 0 !important; }
+    .services__item { grid-template-columns: 2.5rem 1fr; }
+    .services__text { grid-column: 2; }
+  }
+</style>
+
+<script>
+  let timer: number | undefined;
+  function initHero() {
+    clearInterval(timer);
+    const hero = document.querySelector<HTMLElement>('[data-hero]');
+    if (!hero) return;
+    const slides = [...hero.querySelectorAll<HTMLElement>('[data-slide]')];
+    const bars = [...hero.querySelectorAll<HTMLElement>('.hero__progress span')];
+    const caption = hero.querySelector<HTMLElement>('[data-caption]');
+    const count = hero.querySelector<HTMLElement>('[data-count]');
+    const titles = slides.map((s) => s.querySelector('img')?.alt ?? '');
+    const MS = 6000;
+    hero.style.setProperty('--slide-ms', `${MS}ms`);
+    let i = 0;
+
+    const show = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        const on = k === i;
+        s.classList.toggle('is-active', on);
+        s.setAttribute('aria-hidden', String(!on));
+        s.tabIndex = on ? 0 : -1;
+      });
+      bars.forEach((b, k) => {
+        b.classList.remove('is-active');
+        b.classList.toggle('is-done', k < i);
+      });
+      void bars[i]?.offsetWidth; // reinicia la animación de la barra
+      bars[i]?.classList.add('is-active');
+      if (caption) caption.textContent = titles[i];
+      if (count) count.textContent = String(i + 1).padStart(2, '0');
+      // precarga la siguiente
+      const next = slides[(i + 1) % slides.length]?.querySelector('img');
+      if (next) next.loading = 'eager';
+    };
+
+    show(0);
+    if (slides.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      bars.forEach((b) => b.classList.add('is-done'));
+      return;
+    }
+    timer = window.setInterval(() => {
+      if (!document.hidden) show(i + 1);
+    }, MS);
+  }
+  document.addEventListener('astro:page-load', initHero);
+  document.addEventListener('astro:before-swap', () => clearInterval(timer));
+</script>

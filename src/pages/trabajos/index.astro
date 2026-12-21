@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getTrabajos } from '../../lib/trabajos';
+import { CATEGORIES } from '../../content.config';
+
+const trabajos = await getTrabajos();
+const used = CATEGORIES.filter((c) => trabajos.some((t) => t.data.category === c));
+---
+<Base
+  title="Trabajos"
+  description="Producciones de moda, editoriales, retratos, campañas y fotografía de rodaje de PHBYSOLL."
+  image={trabajos[0]?.data.cover}
+>
+  <section class="page wrap">
+    <header class="page__head">
+      <p class="eyebrow" data-reveal>Portfolio</p>
+      <h1 class="display page__title" data-reveal>Trabajos</h1>
+      <div class="filters" role="group" aria-label="Filtrar por categoría" data-filters data-reveal>
+        <button class="filter is-active" data-filter="all" aria-pressed="true">Todo <sup>{trabajos.length}</sup></button>
+        {used.map((c) => (
+          <button class="filter" data-filter={c} aria-pressed="false">
+            {c} <sup>{trabajos.filter((t) => t.data.category === c).length}</sup>
+          </button>
+        ))}
+      </div>
+    </header>
+
+    <div class="grid" data-grid>
+      {trabajos.map((t, i) => (
+        <div class="grid__item" data-item data-category={t.data.category} data-reveal>
+          <ProjectCard item={t} index={i} eager={i < 3} sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page { padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 7rem)); }
+  .page__head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .page__title { font-size: clamp(4rem, 14vw, 12rem); margin-top: 0.5rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 2rem; }
+  .filter {
+    font-size: 0.9rem; color: var(--muted);
+    padding-block: 0.25rem;
+    border-bottom: 1px solid transparent;
+    transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+  .filter sup { font-size: 0.65em; margin-left: 0.15em; }
+  .filter:hover { color: var(--fg); }
+  .filter.is-active { color: var(--fg); border-color: var(--fg); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: clamp(1rem, 2.5vw, 2.5rem);
+    row-gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .grid__item[hidden] { display: none; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  function initFilters() {
+    const wrap = document.querySelector<HTMLElement>('[data-filters]');
+    if (!wrap) return;
+    const buttons = [...wrap.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const items = [...document.querySelectorAll<HTMLElement>('[data-item]')];
+
+    const apply = (cat: string) => {
+      buttons.forEach((b) => {
+        const on = b.dataset.filter === cat;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      items.forEach((el) => {
+        el.hidden = cat !== 'all' && el.dataset.category !== cat;
+        if (!el.hidden) el.classList.add('is-in');
+      });
+      const u = new URL(location.href);
+      if (cat === 'all') u.searchParams.delete('c');
+      else u.searchParams.set('c', cat);
+      history.replaceState(history.state, '', u);
+    };
+
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter!)));
+    const initial = new URL(location.href).searchParams.get('c');
+    if (initial && buttons.some((b) => b.dataset.filter === initial)) apply(initial);
+  }
+  document.addEventListener('astro:page-load', initFilters);
+</script>

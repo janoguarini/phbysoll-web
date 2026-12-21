@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+
+const wa = site.whatsapp ? `https://wa.me/${site.whatsapp.replace(/\D/g, '')}` : null;
+const subject = encodeURIComponent('Consulta desde la web');
+---
+<Base title="Contacto" description={`Contacto y presupuestos: ${site.availabilityText}`}>
+  <section class="contact wrap">
+    <p class="eyebrow" data-reveal>Contacto</p>
+    <h1 class="display contact__title" data-reveal>Contame <em>tu idea</em></h1>
+
+    {site.available && (
+      <p class="status" data-reveal><span class="status__dot"></span>{site.availabilityText}</p>
+    )}
+
+    <div class="channels" data-reveal>
+      <div class="channel">
+        <span class="eyebrow">Email</span>
+        <a href={`mailto:${site.email}?subject=${subject}`} class="channel__value display">{site.email}</a>
+        <button class="copy link-underline" data-copy={site.email}>Copiar</button>
+      </div>
+      {site.instagram && (
+        <div class="channel">
+          <span class="eyebrow">Instagram</span>
+          <a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener" class="channel__value display">@{site.instagram}</a>
+        </div>
+      )}
+      {wa && (
+        <div class="channel">
+          <span class="eyebrow">WhatsApp</span>
+          <a href={wa} target="_blank" rel="noopener" class="channel__value display">Escribime</a>
+        </div>
+      )}
+    </div>
+
+    <div class="brief" data-reveal>
+      <h2 class="eyebrow">Para presupuestar, contame</h2>
+      <ol>
+        <li>Qué tipo de proyecto es (producción, book, campaña, rodaje…)</li>
+        <li>Fecha tentativa y lugar</li>
+        <li>Para qué se van a usar las fotos</li>
+        <li>Referencias o moodboard, si tenés</li>
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact { padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 7rem)); }
+  .contact__title { font-size: clamp(3.75rem, 13vw, 11.5rem); margin-top: 0.5rem; }
+  .contact__title em { color: var(--muted); }
+  .status { display: flex; align-items: center; gap: 0.7rem; margin: 2rem 0 0; font-size: 0.95rem; }
+  .status__dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #7bd88f;
+    box-shadow: 0 0 0 0 rgba(123, 216, 143, 0.6); animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(123, 216, 143, 0); } 100% { box-shadow: 0 0 0 0 rgba(123, 216, 143, 0); } }
+  .channels { margin-top: clamp(3.5rem, 8vw, 6rem); }
+  .channel {
+    display: grid; grid-template-columns: 10rem 1fr auto; align-items: baseline; gap: 1.5rem;
+    padding-block: 1.5rem; border-top: 1px solid var(--line);
+  }
+  .channel__value { font-size: clamp(1.75rem, 4.5vw, 3.75rem); overflow-wrap: anywhere; transition: opacity 0.3s var(--ease); }
+  .channel__value:hover { opacity: 0.7; }
+  .copy { font-size: 0.85rem; color: var(--muted); }
+  .brief { margin-top: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--line); padding-top: 1.25rem; max-width: 40rem; }
+  .brief h2 { margin: 0 0 1rem; font-weight: 400; }
+  .brief ol { margin: 0; padding-left: 1.2rem; color: #cfccc4; line-height: 2; }
+  @media (max-width: 720px) {
+    .channel { grid-template-columns: 1fr; gap: 0.4rem; }
+    .copy { justify-self: start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .status__dot { animation: none; } }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) =>
+      b.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(b.dataset.copy!);
+          b.textContent = 'Copiado ✓';
+          setTimeout(() => (b.textContent = 'Copiar'), 1800);
+        } catch {
+          location.href = `mailto:${b.dataset.copy}`;
+        }
+      }),
+    );
+  });
+</script>
