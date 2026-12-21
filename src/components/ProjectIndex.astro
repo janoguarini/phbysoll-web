@@ -1,0 +1,99 @@
+---
+import Photo from './Photo.astro';
+import { url, type Trabajo } from '../lib/trabajos';
+
+interface Props { items: Trabajo[] }
+const { items } = Astro.props;
+---
+<section class="index wrap" aria-labelledby="idx-title" data-index>
+  <header class="index__head" data-reveal>
+    <h2 id="idx-title" class="eyebrow">Índice</h2>
+    <span class="eyebrow">{items.length} proyectos</span>
+  </header>
+  <ol class="index__list">
+    {items.map((t, i) => (
+      <li data-reveal>
+        <a href={url(t)} class="index__row" data-preview={i}>
+          <span class="index__n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="index__title display">{t.data.title}</span>
+          <span class="index__cat">{t.data.category}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+  {/* Vista previa que sigue al cursor (solo escritorio) */}
+  <div class="preview" aria-hidden="true" data-preview-box>
+    {items.map((t, i) => (
+      <div class="preview__img" data-preview-img={i}>
+        <Photo src={t.data.cover} alt="" fit sizes="360px" />
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .index { padding-top: clamp(6rem, 14vw, 12rem); position: relative; }
+  .index__head {
+    display: flex; justify-content: space-between;
+    border-top: 1px solid var(--line); padding-top: 1.25rem; margin-bottom: 1rem;
+  }
+  .index__head h2 { margin: 0; font-weight: 400; }
+  .index__list { list-style: none; margin: 0; padding: 0; }
+  .index__row {
+    display: grid; grid-template-columns: 4rem 1fr auto; align-items: baseline; gap: 1.5rem;
+    padding-block: clamp(0.9rem, 1.6vw, 1.4rem);
+    border-bottom: 1px solid var(--line);
+    transition: color 0.4s var(--ease), padding 0.5s var(--ease);
+  }
+  .index__n { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .index__title { font-size: clamp(1.9rem, 4.6vw, 4.2rem); transition: transform 0.6s var(--ease); }
+  .index__cat { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .index__list:hover .index__row { color: rgba(242, 240, 234, 0.28); }
+  .index__list:hover .index__row:hover { color: var(--fg); }
+  .index__row:hover .index__title { transform: translateX(0.6rem); }
+
+  .preview {
+    position: fixed; left: 0; top: 0; z-index: 40;
+    width: clamp(220px, 22vw, 340px); aspect-ratio: 4 / 5;
+    pointer-events: none;
+    opacity: 0; transform: translate3d(-50%, -50%, 0) scale(0.9);
+    transition: opacity 0.35s var(--ease), scale 0.35s var(--ease);
+    overflow: hidden;
+  }
+  .preview.is-on { opacity: 1; scale: 1.1; }
+  .preview__img { position: absolute; inset: 0; opacity: 0; transition: opacity 0.35s var(--ease); }
+  .preview__img.is-on { opacity: 1; }
+  @media (hover: none), (max-width: 900px) { .preview { display: none; } }
+</style>
+
+<script>
+  function initIndex() {
+    const root = document.querySelector<HTMLElement>('[data-index]');
+    const box = root?.querySelector<HTMLElement>('[data-preview-box]');
+    if (!root || !box || !matchMedia('(hover: hover)').matches) return;
+    const imgs = [...box.querySelectorAll<HTMLElement>('[data-preview-img]')];
+    let x = 0, y = 0, cx = 0, cy = 0, raf = 0;
+
+    const loop = () => {
+      cx += (x - cx) * 0.14;
+      cy += (y - cy) * 0.14;
+      box.style.left = `${cx}px`;
+      box.style.top = `${cy}px`;
+      raf = requestAnimationFrame(loop);
+    };
+    root.querySelectorAll<HTMLElement>('[data-preview]').forEach((row) => {
+      row.addEventListener('mouseenter', (e) => {
+        const i = Number(row.dataset.preview);
+        imgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
+        imgs[i]?.querySelector('img')?.setAttribute('loading', 'eager');
+        if (!box.classList.contains('is-on')) { cx = x = e.clientX; cy = y = e.clientY; }
+        box.classList.add('is-on');
+        if (!raf) raf = requestAnimationFrame(loop);
+      });
+      row.addEventListener('mouseleave', () => box.classList.remove('is-on'));
+    });
+    root.addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; });
+    document.addEventListener('astro:before-swap', () => cancelAnimationFrame(raf), { once: true });
+  }
+  document.addEventListener('astro:page-load', initIndex);
+</script>

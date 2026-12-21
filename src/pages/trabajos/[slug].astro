@@ -43,19 +43,25 @@ const metaDescription = description || `${title} — ${category} por PHBYSOLL.`;
 ---
 <Base title={title} description={metaDescription} image={cover}>
   <article class="project">
-    <header class="project__head wrap">
-      <a href="/trabajos/" class="eyebrow back link-underline">← Trabajos</a>
-      <h1 class="display project__title" data-reveal>{title}</h1>
-      <dl class="project__meta" data-reveal>
-        <div><dt class="eyebrow">Categoría</dt><dd>{category}</dd></div>
-        {credits && <div><dt class="eyebrow">Créditos</dt><dd>{credits}</dd></div>}
-        <div><dt class="eyebrow">Proyecto</dt><dd>{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</dd></div>
-      </dl>
-      {description && <p class="project__desc" data-reveal>{description}</p>}
+    <header class="project__hero">
+      <div class="project__cover" transition:name={`cover-${item.id}`}>
+        <Photo src={cover} alt={title} fit eager sizes="100vw" />
+      </div>
+      <div class="project__shade"></div>
+      <div class="project__over wrap">
+        <a href="/trabajos/" class="eyebrow back link-underline">← Trabajos</a>
+        <h1 class="display project__title">{title}</h1>
+      </div>
     </header>
 
-    <div class="project__cover" transition:name={`cover-${item.id}`}>
-      <Photo src={cover} alt={title} fit eager sizes="100vw" />
+    <div class="project__info wrap" data-reveal>
+      <dl class="project__meta">
+        <div><dt class="eyebrow">Categoría</dt><dd>{category}</dd></div>
+        {credits && <div><dt class="eyebrow">Créditos</dt><dd>{credits}</dd></div>}
+        <div><dt class="eyebrow">Fotos</dt><dd>{photos.length}</dd></div>
+        <div><dt class="eyebrow">Proyecto</dt><dd>{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</dd></div>
+      </dl>
+      {description && <p class="project__desc">{description}</p>}
     </div>
 
     <div class="gallery wrap">
@@ -87,20 +93,27 @@ const metaDescription = description || `${title} — ${category} por PHBYSOLL.`;
 </Base>
 
 <style>
-  .project__head { padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem)); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
-  .back { display: inline-block; margin-bottom: 1.5rem; }
-  .project__title { font-size: clamp(3.25rem, 10vw, 9.5rem); max-width: 14ch; }
-  .project__meta {
-    display: flex; flex-wrap: wrap; gap: 1rem clamp(2rem, 5vw, 4.5rem);
-    margin: clamp(2rem, 4vw, 3rem) 0 0;
+  .project__hero { position: relative; height: 100svh; min-height: 520px; overflow: hidden; background: var(--placeholder); }
+  .project__cover { position: absolute; inset: 0; }
+  .project__shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0) 45%), linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0) 20%); }
+  .project__over {
+    position: absolute; inset: auto 0 0 0; color: #fff;
+    padding-bottom: clamp(1.5rem, 4vw, 3rem);
   }
+  .back { display: inline-block; margin-bottom: 1rem; color: rgba(255,255,255,0.8); }
+  .project__title { font-size: clamp(3.25rem, 11vw, 11rem); max-width: 14ch; }
+  .project__info {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; align-items: start;
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+  }
+  .project__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; margin: 0; }
   .project__meta dt { margin-bottom: 0.3rem; }
   .project__meta dd { margin: 0; font-size: 0.95rem; }
   .project__desc {
-    max-width: 52ch; margin: 2rem 0 0;
-    font-size: clamp(1.05rem, 1.4vw, 1.25rem); color: #cfccc4; line-height: 1.6;
+    margin: 0; font-family: var(--serif);
+    font-size: clamp(1.4rem, 2.4vw, 2.1rem); line-height: 1.2;
   }
-  .project__cover { height: min(92svh, 62vw); min-height: 420px; overflow: hidden; background: var(--placeholder); }
+  @media (max-width: 720px) { .project__info { grid-template-columns: 1fr; } }
 
   .gallery { display: flex; flex-direction: column; gap: var(--gap); margin-top: var(--gap); }
   .gallery__row { display: grid; gap: var(--gap); }
