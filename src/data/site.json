@@ -13,20 +13,29 @@
   "services": [
     {
       "title": "Producciones de moda",
-      "text": "Editoriales de concepto: idea, moodboard, dirección y edición final."
+      "text": "Editoriales de concepto: idea, moodboard, dirección y edición final.",
+      "calSlug": "producciones-de-moda",
+      "duration": "3 h"
     },
     {
       "title": "Books para modelos",
-      "text": "Material profesional para agencias y portfolios, con variedad de looks y luces."
+      "text": "Material profesional para agencias y portfolios, con variedad de looks y luces.",
+      "calSlug": "book-modelos",
+      "duration": "2 h"
     },
     {
       "title": "Campañas y marcas",
-      "text": "Imágenes de lanzamiento, lookbooks y contenido para redes de marcas de ropa."
+      "text": "Imágenes de lanzamiento, lookbooks y contenido para redes de marcas de ropa.",
+      "calSlug": "campana-marca",
+      "duration": "4 h"
     },
     {
       "title": "Fotografía de rodaje",
-      "text": "Still y backstage para cortos, videoclips y producciones audiovisuales."
+      "text": "Still y backstage para cortos, videoclips y producciones audiovisuales.",
+      "calSlug": "rodaje",
+      "duration": "30 min · llamada para coordinar"
     }
   ],
-  "portrait": ""
+  "portrait": "",
+  "calUser": ""
 }

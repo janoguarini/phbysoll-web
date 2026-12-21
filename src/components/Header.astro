@@ -6,6 +6,7 @@ const links = [
   { href: '/sobre-mi/', label: 'Sobre mí' },
   { href: '/contacto/', label: 'Contacto' },
 ];
+const cta = { href: '/reservar/', label: 'Reservar' };
 const isActive = (href: string) => path.startsWith(href);
 ---
 <header class="header" data-header>
@@ -15,6 +16,7 @@ const isActive = (href: string) => path.startsWith(href);
       {links.map((l) => (
         <a href={l.href} class:list={['nav__link', { 'is-active': isActive(l.href) }]}>{l.label}</a>
       ))}
+      <a href={cta.href} class:list={['nav__cta', { 'is-active': isActive(cta.href) }]}>{cta.label}</a>
     </nav>
     <button class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
       <span class="sr-only">Menú</span>
@@ -26,6 +28,7 @@ const isActive = (href: string) => path.startsWith(href);
     <nav class="mobile-menu__nav" aria-label="Menú móvil">
       <a href="/" class="display">Inicio</a>
       {links.map((l) => <a href={l.href} class="display">{l.label}</a>)}
+      <a href={cta.href} class="display"><em>{cta.label} →</em></a>
     </nav>
     <div class="mobile-menu__foot">
       <a href={`mailto:${site.email}`}>{site.email}</a>
@@ -66,6 +69,13 @@ const isActive = (href: string) => path.startsWith(href);
     transition: opacity 0.3s var(--ease);
   }
   .nav__link:hover, .nav__link.is-active { opacity: 1; }
+  .nav { align-items: center; }
+  .nav__cta {
+    font-size: 0.8rem; letter-spacing: 0.04em;
+    padding: 0.45rem 0.95rem; border: 1px solid currentColor; border-radius: 999px;
+    transition: background 0.3s var(--ease), color 0.3s var(--ease);
+  }
+  .nav__cta:hover, .nav__cta.is-active { background: #fff; color: #000; }
   .menu-btn { display: none; width: 2rem; height: 2rem; position: relative; }
   .menu-btn__bar {
     position: absolute; left: 0.25rem; right: 0.25rem; height: 1px; background: currentColor;

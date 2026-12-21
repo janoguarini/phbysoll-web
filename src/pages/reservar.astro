@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+
+const services = site.services.filter((s) => s.calSlug);
+const ready = Boolean(site.calUser) && services.length > 0;
+---
+<Base
+  title="Reservar"
+  description={`Reservá una sesión con ${site.name}: producciones de moda, books para modelos, campañas y fotografía de rodaje.`}
+>
+  <section class="book wrap">
+    <header class="book__head">
+      <p class="eyebrow" data-reveal>Reservas</p>
+      <h1 class="display book__title" data-reveal>Reservá <em>tu sesión</em></h1>
+      <p class="book__lead" data-reveal>
+        Elegí el servicio y un horario disponible. Cada pedido se revisa a mano: te llega la confirmación por mail
+        cuando esté aprobado.
+      </p>
+    </header>
+
+    <div class="book__grid">
+      <ol class="services" role="tablist" aria-label="Servicios" data-services>
+        {services.map((s, i) => (
+          <li>
+            <button
+              class:list={['service', { 'is-active': i === 0 }]}
+              role="tab"
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-slug={s.calSlug}
+            >
+              <span class="service__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="service__body">
+                <span class="service__title display">{s.title}</span>
+                <span class="service__meta">{s.duration}</span>
+                <span class="service__text">{s.text}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      <div class="cal" data-reveal>
+        {ready ? (
+          <div id="cal-embed" class="cal__embed" data-cal-user={site.calUser} data-cal-first={services[0]?.calSlug}>
+            <p class="cal__loading">Cargando calendario…</p>
+          </div>
+        ) : (
+          <div class="cal__empty">
+            <p class="display">El calendario online llega muy pronto.</p>
+            <p>Mientras tanto, escribime y coordinamos la fecha:</p>
+            <a href={`mailto:${site.email}?subject=${encodeURIComponent('Reserva de sesión')}`} class="link-underline">{site.email}</a>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .book { padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 7rem)); }
+  .book__title { font-size: clamp(3.5rem, 12vw, 10.5rem); margin-top: 0.5rem; }
+  .book__title em { color: var(--muted); }
+  .book__lead { max-width: 48ch; margin: 1.75rem 0 0; color: #cfccc4; font-size: 1.05rem; }
+  .book__grid {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 4vw, 4rem);
+    margin-top: clamp(3rem, 7vw, 5.5rem); align-items: start;
+  }
+  .services { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); position: sticky; top: calc(var(--header-h) + 1rem); }
+  .service {
+    width: 100%; text-align: left;
+    display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem;
+    padding: 1.4rem 0; border-bottom: 1px solid var(--line);
+    color: var(--muted); transition: color 0.35s var(--ease);
+  }
+  .service:hover, .service.is-active { color: var(--fg); }
+  .service__n { font-size: 0.8rem; padding-top: 0.6rem; font-variant-numeric: tabular-nums; }
+  .service__body { display: flex; flex-direction: column; gap: 0.35rem; }
+  .service__title { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
+  .service__meta { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .service__text {
+    font-size: 0.92rem; color: var(--muted); max-width: 40ch;
+    display: grid; grid-template-rows: 0fr; overflow: hidden; transition: grid-template-rows 0.5s var(--ease);
+  }
+  .service.is-active .service__text { grid-template-rows: 1fr; }
+  .cal { min-height: 640px; border: 1px solid var(--line); background: var(--bg-2); }
+  .cal__embed { width: 100%; min-height: 640px; overflow: auto; }
+  .cal__loading { padding: 2rem; color: var(--muted); font-size: 0.9rem; }
+  .cal__empty { padding: clamp(2rem, 5vw, 3.5rem); display: flex; flex-direction: column; gap: 1rem; }
+  .cal__empty .display { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+  .cal__empty p { margin: 0; color: #cfccc4; }
+  @media (max-width: 900px) {
+    .book__grid { grid-template-columns: 1fr; }
+    .services { position: static; }
+  }
+</style>
+
+<script is:inline>
+  // Snippet oficial de Cal.com: crea window.Cal y carga embed.js la primera vez que se usa.
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+</script>
+
+<script>
+  const NS = 'reservas';
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const cal = () => (window as any).Cal;
+  let ready = false;
+
+  function setupCal() {
+    if (ready) return;
+    cal()('init', NS, { origin: 'https://cal.com' });
+    cal().ns[NS]('ui', {
+      theme: 'dark',
+      cssVarsPerTheme: { dark: { 'cal-brand': '#f2f0ea' } },
+      hideEventTypeDetails: false,
+      layout: 'month_view',
+    });
+    ready = true;
+  }
+
+  function render(el: HTMLElement, slug: string) {
+    el.innerHTML = '';
+    cal().ns[NS]('inline', {
+      elementOrSelector: '#cal-embed',
+      calLink: `${el.dataset.calUser}/${slug}`,
+      config: { layout: 'month_view', theme: 'dark' },
+    });
+  }
+
+  function init() {
+    const el = document.querySelector<HTMLElement>('#cal-embed');
+    const list = document.querySelector<HTMLElement>('[data-services]');
+    if (!list) return;
+    const buttons = [...list.querySelectorAll<HTMLButtonElement>('[data-slug]')];
+
+    const select = (slug: string) => {
+      buttons.forEach((b) => {
+        const on = b.dataset.slug === slug;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      if (el) render(el, slug);
+      const u = new URL(location.href);
+      u.searchParams.set('s', slug);
+      history.replaceState(history.state, '', u);
+    };
+
+    if (el && cal()) setupCal();
+    buttons.forEach((b) => b.addEventListener('click', () => select(b.dataset.slug!)));
+    const fromUrl = new URL(location.href).searchParams.get('s');
+    const first = buttons.find((b) => b.dataset.slug === fromUrl)?.dataset.slug ?? buttons[0]?.dataset.slug;
+    if (first) select(first);
+  }
+  document.addEventListener('astro:page-load', init);
+</script>

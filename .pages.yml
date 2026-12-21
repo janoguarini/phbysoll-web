@@ -56,6 +56,7 @@ content:
       - { name: location, label: Ubicación, type: string }
       - { name: email, label: Email, type: string }
       - { name: instagram, label: Usuario de Instagram (sin @), type: string }
+      - { name: calUser, label: "Usuario de Cal.com (ej. phbysoll) — activa el calendario de reservas", type: string }
       - { name: whatsapp, label: "WhatsApp (con código de país, ej. 5491112345678)", type: string }
       - { name: available, label: Mostrar "disponible", type: boolean }
       - { name: availabilityText, label: Texto de disponibilidad, type: string }
@@ -68,3 +69,5 @@ content:
         fields:
           - { name: title, label: Servicio, type: string }
           - { name: text, label: Descripción, type: text }
+          - { name: duration, label: "Duración (texto, ej. 2 h)", type: string }
+          - { name: calSlug, label: "Evento de Cal.com (slug, ej. book-modelos)", type: string }
