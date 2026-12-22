@@ -40,12 +40,14 @@
         {
           "type": "drive",
           "id": "1axyIyMP-Np6FS3qo0ilN-R1u0_WGuJlg",
-          "title": "Into You"
+          "title": "Into You",
+          "poster": "/video/into-you.jpg"
         },
         {
           "type": "drive",
           "id": "1MqB16mwOqZ-SgpPQGprqQIRSjzWFMSoB",
-          "title": "La Guarida Dance"
+          "title": "La Guarida Dance",
+          "poster": "/video/la-guarida.jpg"
         },
         {
           "type": "instagram",
@@ -67,7 +69,8 @@
         {
           "type": "drive",
           "id": "1ED9uiaf8F8G1o1-gnpTvRbf4eqWMS75Q",
-          "title": "Entrada XV"
+          "title": "Entrada XV",
+          "poster": "/video/entrada-xv.jpg"
         },
         {
           "type": "instagram",

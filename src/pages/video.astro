@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import videos from '../data/videos.json';
+import { resolveImage } from '../lib/images';
 
 // Solo se muestran los bloques que tienen videos (p. ej. "Reel" aparece cuando se cargue).
 const blocks = videos.blocks.filter((b) => b.items.length > 0);
@@ -11,8 +12,12 @@ const embed = (v: { type: string; id: string }) =>
     : `https://www.instagram.com/reel/${v.id}/embed`;
 const link = (v: { type: string; id: string }) =>
   v.type === 'drive' ? `https://drive.google.com/file/d/${v.id}/view` : `https://www.instagram.com/reel/${v.id}/`;
-const thumb = (v: { type: string; id: string }) =>
-  v.type === 'drive' ? `https://drive.google.com/thumbnail?id=${v.id}&sz=w1600` : null;
+// Portadas: archivos en public/ se usan tal cual; las subidas desde el panel se optimizan.
+const posters = new Map<string, string>();
+for (const b of blocks)
+  for (const v of b.items as { id: string; poster?: string }[])
+    if (v.poster) posters.set(v.id, v.poster.startsWith('/src/') ? (await resolveImage(v.poster)).src : v.poster);
+const thumb = (v: { id: string }) => posters.get(v.id) ?? null;
 ---
 <Base title="Video" description={`Video: ${videos.intro}`}>
   <section class="page wrap">
