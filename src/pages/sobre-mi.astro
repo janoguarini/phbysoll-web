@@ -28,19 +28,7 @@ const categories = [...new Set(trabajos.map((t) => t.data.category))];
         {paragraphs.map((p, i) => <p class:list={{ lead: i === 0 }}>{p}</p>)}
       </div>
 
-      <div class="block" data-reveal>
-        <h2 class="eyebrow">Servicios</h2>
-        <ul class="list">
-          {site.services.map((s) => (
-            <li><a href={`/reservar/?s=${s.calSlug}`} class="list__title">{s.title}</a><span class="list__text">{s.details}</span></li>
-          ))}
-        </ul>
-      </div>
 
-      <div class="block" data-reveal>
-        <h2 class="eyebrow">Áreas</h2>
-        <p class="tags">{categories.join(' · ')}</p>
-      </div>
 
       {collabs.length > 0 && (
         <div class="block" data-reveal>

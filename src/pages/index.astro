@@ -17,6 +17,8 @@ const slides = selected.slice(0, 5).map((t) => ({
 }));
 // Patrón editorial: anchos alternados para que la grilla no se vea como una plantilla.
 const spans = ['wide', 'narrow low', 'narrow', 'wide low'];
+// Servicios principales para la tira visual del final
+const tiles = site.services.filter((s) => ['producciones-de-moda', 'fashion-films', 'book-modelos', 'eventos'].includes(s.calSlug)) as (typeof site.services[number] & { image?: string })[];
 ---
 <Base image={slides[0]?.src}>
   <section class="hero" data-hero>
@@ -33,10 +35,10 @@ const spans = ['wide', 'narrow low', 'narrow', 'wide low'];
       <div class="hero__top">
         <div>
           <h1 class="hero__title">{site.role}</h1>
-          <p class="hero__sub">{site.heroSubtitle}</p>
+          <p class="hero__sub">{site.heroSubtitle} · {site.location}</p>
         </div>
         <div class="hero__aside">
-          <p class="hero__text">{site.heroText}</p>
+          {site.heroText && <p class="hero__text">{site.heroText}</p>}
           <div class="hero__btns">
             <a href="/trabajos/" class="btn btn--ghost">Ver trabajos</a>
             <a href="/reservar/" class="btn">Reservar</a>
@@ -73,10 +75,23 @@ const spans = ['wide', 'narrow low', 'narrow', 'wide low'];
     </div>
   </section>
 
-  <section class="band wrap" data-reveal>
-    <p class="eyebrow">Servicios y reservas</p>
-    <p class="band__text display">{site.servicesIntro}</p>
-    <div class="band__btns">
+  <section class="band wrap" aria-labelledby="band-title">
+    <header class="section-head" data-reveal>
+      <h2 id="band-title" class="eyebrow">Servicios y reservas</h2>
+      <a href="/reservar/" class="link-underline section-head__all">Ver los {site.services.length} servicios</a>
+    </header>
+    <ul class="tiles">
+      {tiles.map((s) => (
+        <li data-reveal>
+          <a href={`/reservar/?s=${s.calSlug}`} class="tile" data-cursor="Reservar">
+            <span class="tile__media">{s.image && <Photo src={s.image} alt={s.title} fit sizes="(max-width: 720px) 50vw, 25vw" />}</span>
+            <span class="tile__title display">{s.title}</span>
+            <span class="tile__price">{s.price}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="band__btns" data-reveal>
       <a href="/reservar/" class="btn">Reservar</a>
       <a href="/como-trabajo/" class="btn btn--ghost">Cómo trabajo</a>
     </div>
@@ -204,12 +219,18 @@ const spans = ['wide', 'narrow low', 'narrow', 'wide low'];
     .hero__top { margin-bottom: auto; }
   }
   .band { padding-top: clamp(6rem, 14vw, 11rem); }
-  .band .eyebrow { border-top: 1px solid var(--line); padding-top: 1.25rem; margin: 0 0 1.5rem; }
-  .band__text { font-size: clamp(2rem, 5vw, 4.4rem); max-width: 18ch; margin: 0; }
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.75rem, 1.5vw, 1.25rem); }
+  .tile { display: flex; flex-direction: column; gap: 0.3rem; }
+  .tile__media { display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--placeholder); margin-bottom: 0.5rem; }
+  .tile__media :global(img) { transition: transform 1.2s var(--ease), opacity 0.8s var(--ease); }
+  .tile:hover .tile__media :global(img) { transform: scale(1.04); }
+  .tile__title { font-size: clamp(1.3rem, 1.9vw, 1.7rem); }
+  .tile__price { font-size: 0.85rem; color: var(--muted); }
   .band__btns { display: flex; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap; }
 
   @media (max-width: 720px) {
     .hero__top { flex-direction: column; gap: 1rem; }
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hero__aside { text-align: left; }
     .hero__btns { justify-content: flex-start; }
     .hero__bar { grid-template-columns: 1fr auto; }

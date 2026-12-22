@@ -16,32 +16,8 @@ const subject = encodeURIComponent('Consulta desde la web');
       {site.instagram && <a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener" class="btn btn--ghost">Instagram</a>}
     </div>
 
-    {site.available && (
-      <p class="status" data-reveal><span class="status__dot"></span>{site.availabilityText}</p>
-    )}
 
-    <a href="/reservar/" class="book-cta" data-reveal>¿Ya sabés qué querés? <span class="link-underline">Reservá directo en el calendario →</span></a>
-
-    <div class="channels" data-reveal>
-      <div class="channel">
-        <span class="eyebrow">Email</span>
-        <a href={`mailto:${site.email}?subject=${subject}`} class="channel__value display">{site.email}</a>
-        <button class="copy link-underline" data-copy={site.email}>Copiar</button>
-      </div>
-      {site.instagram && (
-        <div class="channel">
-          <span class="eyebrow">Instagram</span>
-          <a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener" class="channel__value display">@{site.instagram}</a>
-        </div>
-      )}
-      {wa && (
-        <div class="channel">
-          <span class="eyebrow">WhatsApp</span>
-          <a href={wa} target="_blank" rel="noopener" class="channel__value display">Escribime</a>
-        </div>
-      )}
-    </div>
-
+    <a href="/reservar/" class="book-cta link-underline" data-reveal>O reservá directo en el calendario →</a>
   </section>
 </Base>
 

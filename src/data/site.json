@@ -9,188 +9,199 @@
   "whatsapp": "",
   "available": true,
   "availabilityText": "Disponible para producciones de foto y video en Buenos Aires.",
-  "bio": "Soy Sol, fotógrafa y filmmaker en Buenos Aires. Trabajo en moda, retrato, campañas, fashion films, performance y eventos. Acompaño cada proyecto desde la preproducción hasta la posproducción, con dirección en set para que te sientas cómodo frente a cámara.",
+  "bio": "Soy Sol, fotógrafa y filmmaker en Buenos Aires. Moda, retrato, campañas, fashion films y eventos: te acompaño de la idea a la entrega, con dirección en set.",
   "services": [
     {
       "title": "Producciones de moda",
-      "text": "Preproducción, concepto y moodboard, dirección creativa y de poses, iluminación y retoque editorial.",
-      "details": "4 horas · 20 fotos editadas a elección",
-      "price": "Desde $350.000",
+      "text": "Editorial completo, del concepto al retoque.",
+      "details": "4 h · 20 fotos",
+      "price": "Desde $280.000",
       "calSlug": "producciones-de-moda",
-      "duration": "4 h"
+      "duration": "4 h",
+      "image": "https://images.pixieset.com/273934821/c139f5ed9e93d9b6f4509211ff8ad0c3-xxlarge.jpg"
     },
     {
       "title": "Campañas y lookbooks",
-      "text": "Piezas visuales alineadas a la identidad de tu marca, para lanzamientos, redes y catálogo.",
-      "details": "4 horas · 20 fotos editadas a elección",
-      "price": "Desde $350.000",
+      "text": "Fotos para lanzamientos, redes y catálogo.",
+      "details": "4 h · 20 fotos",
+      "price": "Desde $280.000",
       "calSlug": "campana-marca",
-      "duration": "4 h"
+      "duration": "4 h",
+      "image": "https://images.pixieset.com/967988101/ca48162bdd1273dc07f00debbdd3bd14-xxlarge.jpeg"
     },
     {
       "title": "Fashion films",
-      "text": "Piezas audiovisuales con guion visual, dirección, montaje y colorización que traducen el universo de tu colección.",
-      "details": "4 horas de rodaje · 1 video de 1 minuto",
-      "price": "Desde $450.000",
+      "text": "Un video de moda con dirección y montaje.",
+      "details": "4 h · 1 video de 1 min",
+      "price": "Desde $360.000",
       "calSlug": "fashion-films",
-      "duration": "4 h"
+      "duration": "4 h",
+      "image": "https://images.pixieset.com/230153711/c0cf32e9343cc5b0f04cca39bc8fe042-xxlarge.jpg"
     },
     {
       "title": "Books",
-      "text": "Portfolio para castings y agencias: variedad de looks y planos, con dirección de poses.",
-      "details": "2 horas · 2 o 3 looks, 20 fotos editadas a elección",
-      "price": "Desde $170.000",
+      "text": "Para castings y agencias.",
+      "details": "2 h · 2-3 looks · 20 fotos",
+      "price": "Desde $135.000",
       "calSlug": "book-modelos",
-      "duration": "2 h"
+      "duration": "2 h",
+      "image": "https://images.pixieset.com/188053711/3ab472abec433d4a1a53976bc7a2bda7-xxlarge.jpg"
     },
     {
       "title": "Polaroids",
-      "text": "Digitals de agencia: luz limpia, fondo neutro, maquillaje mínimo y sin retoque.",
-      "details": "45 minutos · 8 a 10 fotos",
-      "price": "Desde $70.000",
+      "text": "Digitals de agencia, sin retoque.",
+      "details": "45 min · 8-10 fotos",
+      "price": "Desde $55.000",
       "calSlug": "polaroids",
-      "duration": "45 min"
+      "duration": "45 min",
+      "image": "https://images.pixieset.com/992153711/cbaab0cca005126e73d4948a6b21ef3d-xxlarge.jpeg"
     },
     {
       "title": "Retratos y fotos profesionales",
-      "text": "Retrato de autor y corporativo, orientado a tu marca personal.",
-      "details": "1 hora · 8 fotos editadas",
-      "price": "Desde $110.000",
+      "text": "Para tu marca personal.",
+      "details": "1 h · 8 fotos",
+      "price": "Desde $85.000",
       "calSlug": "retratos",
-      "duration": "1 h"
+      "duration": "1 h",
+      "image": "https://images.pixieset.com/380688101/47f97072196ffc82ae2fa7112f478215-xxlarge.jpeg"
     },
     {
       "title": "Foto carnet",
-      "text": "Encuadre, fondo e iluminación según los requisitos de cada trámite.",
-      "details": "15 minutos · Archivo digital",
-      "price": "Desde $15.000",
+      "text": "Lista para cualquier trámite.",
+      "details": "15 min · archivo digital",
+      "price": "Desde $12.000",
       "calSlug": "foto-carnet",
-      "duration": "15 min"
+      "duration": "15 min",
+      "image": "https://images.pixieset.com/050698101/5252e8572dfd887269c3134186b950a3-xxlarge.jpeg"
     },
     {
       "title": "Eventos",
-      "text": "Cobertura fotográfica y audiovisual, con registro documental y edición de highlights.",
-      "details": "3 horas",
-      "price": "Desde $220.000",
+      "text": "Foto y video documental.",
+      "details": "3 h",
+      "price": "Desde $175.000",
       "calSlug": "eventos",
       "duration": "3 h",
       "options": [
         {
           "label": "Foto",
-          "details": "3 horas · 20 fotos editadas a elección",
-          "price": "Desde $220.000"
+          "details": "20 fotos",
+          "price": "Desde $175.000"
         },
         {
           "label": "Video",
-          "details": "3 horas · Video resumen",
-          "price": "Desde $280.000"
+          "details": "video resumen",
+          "price": "Desde $220.000"
         },
         {
           "label": "Foto y video",
-          "details": "3 horas · 20 fotos y video resumen",
-          "price": "Desde $420.000"
+          "details": "20 fotos + video",
+          "price": "Desde $335.000"
         }
-      ]
+      ],
+      "image": "https://images.pixieset.com/137070221/fb032e53764f1b47af13e34e91b56ead-xxlarge.JPG"
     },
     {
       "title": "Danza",
-      "text": "Dance films y registro de performance: cámara en movimiento y montaje al pulso de la coreografía.",
-      "details": "Por hora · Videos por alumna o grupo, con corte básico",
-      "price": "$100.000 por hora",
+      "text": "Dance films y performance.",
+      "details": "Por hora · videos por alumna o grupo",
+      "price": "$80.000 por hora",
       "calSlug": "danza",
-      "duration": "1 h"
+      "duration": "1 h",
+      "image": "/video/la-guarida.jpg"
     },
     {
       "title": "Música",
-      "text": "Live sessions, videoclips y shows: dirección de fotografía y estética visual al servicio de cada canción.",
-      "details": "2 horas · 1 video editado",
-      "price": "Desde $200.000",
+      "text": "Live sessions, videoclips y shows.",
+      "details": "2 h · 1 video",
+      "price": "Desde $160.000",
       "calSlug": "musica",
-      "duration": "2 h"
+      "duration": "2 h",
+      "image": "/video/into-you.jpg"
     },
     {
       "title": "Foto fija y backstage",
-      "text": "Still photography y BTS para cortometrajes, videoclips y producciones audiovisuales.",
-      "details": "4 horas · Fotos editadas",
-      "price": "Desde $230.000",
+      "text": "Still y backstage de rodajes.",
+      "details": "4 h · fotos editadas",
+      "price": "Desde $180.000",
       "calSlug": "rodaje",
-      "duration": "4 h"
+      "duration": "4 h",
+      "image": "https://images.pixieset.com/122788101/50e77550083ae78066d7136fd31a651e-xxlarge.jpg"
     }
   ],
   "portrait": "",
   "calUser": "phbysoll",
   "role": "Fotógrafa y filmmaker",
   "seoTitle": "Fotógrafa y filmmaker en Buenos Aires · PHBYSOLL",
-  "heroSubtitle": "Moda, retratos, artistas en escena y eventos · Buenos Aires",
-  "heroText": "Imagen que construye identidad. Dirección visual, fotografía y filmmaking para marcas, modelos y artistas.",
-  "worksIntro": "Editoriales, campañas, retrato, escena y rodajes: una selección de proyectos con mirada propia.",
-  "contactText": "Contame tu proyecto: concepto, fecha y locación. Disponible para producciones de foto y video en Buenos Aires.",
+  "heroSubtitle": "Moda · Retrato · Escena · Eventos",
+  "heroText": "",
+  "worksIntro": "Editorial, campaña, retrato, escena y rodajes.",
+  "contactText": "Fotos y video en Buenos Aires. Contame tu idea, fecha y lugar.",
   "footerLine": "PHBYSOLL · Fotógrafa y filmmaker · Buenos Aires",
-  "servicesIntro": "Del concepto a la posproducción. Elegí tu servicio y diseñemos tu proyecto.",
+  "servicesIntro": "Elegí tu servicio y reservá tu fecha.",
   "servicesNote": "Precios a diciembre de 2026, sujetos a cambios. No incluyen viáticos, estudio, maquillaje, estilismo, horas extra ni derechos de uso publicitario.",
-  "servicesClosing": "¿Tenés un concepto en mente? Lo llevamos a imagen.",
+  "servicesClosing": "¿Tenés una idea? La llevamos a imagen.",
   "extras": [
     {
       "label": "Foto extra con color y luz",
-      "price": "$8.000 por foto"
+      "price": "$6.000 por foto"
     },
     {
       "label": "Retoque intermedio",
-      "price": "$30.000 por foto"
+      "price": "$24.000 por foto"
     },
     {
       "label": "Retoque avanzado",
-      "price": "$60.000 por foto"
+      "price": "$45.000 por foto"
     },
     {
       "label": "Montaje de video",
-      "price": "$30.000 por minuto final"
+      "price": "$24.000 por min"
     },
     {
       "label": "Colorización",
-      "price": "$15.000 por minuto final"
+      "price": "$12.000 por min"
     },
     {
       "label": "Sonido",
-      "price": "$20.000 por minuto final"
+      "price": "$15.000 por min"
     }
   ],
   "process": [
     {
       "title": "Consulta",
-      "text": "Me contás tu idea, la fecha, el lugar y el uso que le vas a dar al material."
+      "text": "Idea, fecha, lugar y uso."
     },
     {
       "title": "Reserva",
-      "text": "Te paso el presupuesto y confirmamos la fecha. No se cobra seña."
+      "text": "Presupuesto y fecha. Sin seña."
     },
     {
       "title": "Preproducción",
-      "text": "Definimos concepto, moodboard, locación y vestuario."
+      "text": "Concepto, moodboard, locación y vestuario."
     },
     {
-      "title": "Sesión o rodaje",
-      "text": "Te dirijo en set. El pago se realiza después de la sesión."
+      "title": "Sesión",
+      "text": "Te dirijo en set. Pagás después de la sesión."
     },
     {
       "title": "Selección",
-      "text": "Recibís vistas previas sin editar y elegís tus fotos incluidas."
+      "text": "Elegís tus fotos de las vistas previas."
     },
     {
-      "title": "Posproducción",
-      "text": "Edito el material. Los adicionales se cobran aparte."
+      "title": "Edición",
+      "text": "Edito tu selección. Adicionales aparte."
     },
     {
       "title": "Entrega",
-      "text": "Por link de descarga en 7 días hábiles. Si el envío es por WeTransfer, el link está disponible durante 3 días."
+      "text": "En 7 días hábiles. Por WeTransfer, el link dura 3 días."
     },
     {
-      "title": "Reprogramaciones",
-      "text": "Avisando con 48 horas de anticipación, reprogramamos la fecha."
+      "title": "Cambios de fecha",
+      "text": "Avisando con 48 h, reprogramamos."
     },
     {
       "title": "Portfolio",
-      "text": "Solo publico tu material con tu autorización."
+      "text": "Publico tu material solo con tu permiso."
     }
   ]
 }
