@@ -3,21 +3,23 @@ import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getTrabajos } from '../../lib/trabajos';
 import { CATEGORIES } from '../../content.config';
+import site from '../../data/site.json';
 
 const trabajos = await getTrabajos();
 const used = CATEGORIES.filter((c) => trabajos.some((t) => t.data.category === c));
 ---
 <Base
   title="Trabajos"
-  description="Producciones de moda, editoriales, retratos, campañas y fotografía de rodaje de PHBYSOLL."
+  description={site.worksIntro}
   image={trabajos[0]?.data.cover}
 >
   <section class="page wrap">
     <header class="page__head">
       <p class="eyebrow" data-reveal>Portfolio</p>
       <h1 class="display page__title" data-reveal>Trabajos</h1>
+      <p class="page__lead" data-reveal>{site.worksIntro}</p>
       <div class="filters" role="group" aria-label="Filtrar por categoría" data-filters data-reveal>
-        <button class="filter is-active" data-filter="all" aria-pressed="true">Todo <sup>{trabajos.length}</sup></button>
+        <button class="filter is-active" data-filter="all" aria-pressed="true">Todos <sup>{trabajos.length}</sup></button>
         {used.map((c) => (
           <button class="filter" data-filter={c} aria-pressed="false">
             {c} <sup>{trabajos.filter((t) => t.data.category === c).length}</sup>
@@ -40,6 +42,7 @@ const used = CATEGORIES.filter((c) => trabajos.some((t) => t.data.category === c
   .page { padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 7rem)); }
   .page__head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
   .page__title { font-size: clamp(4rem, 14vw, 12rem); margin-top: 0.5rem; }
+  .page__lead { max-width: 46ch; margin: 1.5rem 0 0; color: #cfccc4; font-size: 1.1rem; }
   .filters { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 2rem; }
   .filter {
     font-size: 0.9rem; color: var(--muted);

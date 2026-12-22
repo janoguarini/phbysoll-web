@@ -2,40 +2,52 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import Marquee from '../components/Marquee.astro';
-import ProjectIndex from '../components/ProjectIndex.astro';
+import VideoCard from '../components/VideoCard.astro';
 import site from '../data/site.json';
 import { getTrabajos, url } from '../lib/trabajos';
 
 const trabajos = await getTrabajos();
 const featured = trabajos.filter((t) => t.data.featured);
-const selected = (featured.length ? featured : trabajos).slice(0, 8);
-// El hero rota las portadas de los primeros 5 trabajos destacados.
-const slides = selected.slice(0, 5);
+// 7 trabajos destacados + 1 tarjeta de video = 8 piezas, sin repetir en otras tiras.
+const selected = (featured.length ? featured : trabajos).slice(0, 7);
+// El hero usa otra foto de cada serie (no la portada) para no repetir la grilla de abajo.
+const slides = selected.slice(0, 5).map((t) => ({
+  t,
+  src: t.data.photos.find((p) => (p.ratio ?? 0) >= 1.2)?.src ?? t.data.cover,
+}));
 // Patrón editorial: anchos alternados para que la grilla no se vea como una plantilla.
 const spans = ['wide', 'narrow low', 'narrow', 'wide low'];
 ---
-<Base image={slides[0]?.data.cover}>
+<Base image={slides[0]?.src}>
   <section class="hero" data-hero>
     <div class="hero__slides">
-      {slides.map((s, i) => (
-        <a href={url(s)} class:list={['hero__slide', { 'is-active': i === 0 }]} data-slide aria-hidden={i !== 0} tabindex={i === 0 ? 0 : -1}>
-          <Photo src={s.data.cover} alt="" fit eager={i === 0} sizes="100vw" class="hero__bg" />
-          <Photo src={s.data.cover} alt={s.data.title} fit eager={i === 0} sizes="100vw" class="hero__img" />
+      {slides.map(({ t, src }, i) => (
+        <a href={url(t)} class:list={['hero__slide', { 'is-active': i === 0 }]} data-slide aria-hidden={i !== 0} tabindex={i === 0 ? 0 : -1}>
+          <Photo src={src} alt="" fit eager={i === 0} sizes="100vw" class="hero__bg" />
+          <Photo src={src} alt={t.data.title} fit eager={i === 0} sizes="100vw" class="hero__img" />
         </a>
       ))}
     </div>
     <div class="hero__shade"></div>
     <div class="hero__content wrap">
       <div class="hero__top">
-        <p class="hero__lede">Fotografía de moda,<br />editorial <em>&amp;</em> retrato</p>
-        <p class="hero__loc">{site.location}<br /><a href="/trabajos/" class="link-underline">Ver trabajos ↓</a></p>
+        <div>
+          <h1 class="hero__title">{site.role}</h1>
+          <p class="hero__sub">{site.heroSubtitle}</p>
+        </div>
+        <div class="hero__aside">
+          <p class="hero__text">{site.heroText}</p>
+          <div class="hero__btns">
+            <a href="/trabajos/" class="btn btn--ghost">Ver trabajos</a>
+            <a href="/reservar/" class="btn">Reservar</a>
+          </div>
+        </div>
       </div>
-      <h1 class="hero__mark" aria-label={site.name}>
+      <p class="hero__mark" aria-hidden="true">
         {site.name.split('').map((ch, k) => <span style={`--i:${k}`}>{ch}</span>)}
-      </h1>
+      </p>
       <div class="hero__bar">
-        <span class="hero__caption" data-caption>{slides[0]?.data.title}</span>
+        <span class="hero__caption" data-caption>{slides[0]?.t.data.title}</span>
         <div class="hero__progress" aria-hidden="true">
           {slides.map(() => <span><i></i></span>)}
         </div>
@@ -43,16 +55,6 @@ const spans = ['wide', 'narrow low', 'narrow', 'wide low'];
       </div>
     </div>
   </section>
-
-  <section class="intro wrap">
-    <p class="eyebrow" data-reveal>Enfoque</p>
-    <p class="intro__text" data-reveal>
-      Imágenes con carácter para modelos, marcas y producciones audiovisuales. Concepto, luz y dirección
-      pensados para que cada serie tenga <em>una voz propia</em>.
-    </p>
-  </section>
-
-  <Marquee items={trabajos} />
 
   <section class="selected wrap" aria-labelledby="sel-title">
     <header class="section-head" data-reveal>
@@ -65,22 +67,19 @@ const spans = ['wide', 'narrow low', 'narrow', 'wide low'];
           <ProjectCard item={t} index={i} sizes="(max-width: 720px) 100vw, 58vw" aspect={i % 4 === 0 || i % 4 === 3 ? '4 / 3' : '4 / 5'} />
         </div>
       ))}
+      <div class:list={['selected__item', spans[selected.length % spans.length]]} data-reveal>
+        <VideoCard index={selected.length} aspect={selected.length % 4 === 0 || selected.length % 4 === 3 ? '4 / 3' : '4 / 5'} />
+      </div>
     </div>
   </section>
 
-  <ProjectIndex items={trabajos} />
-
-  <section class="services wrap" aria-labelledby="srv-title">
-    <h2 id="srv-title" class="eyebrow" data-reveal>Servicios</h2>
-    <ol class="services__list">
-      {site.services.map((s, i) => (
-        <li class="services__item" data-reveal>
-          <span class="services__n">{String(i + 1).padStart(2, '0')}</span>
-          <h3 class="display services__title">{s.title}</h3>
-          <p class="services__text">{s.text} <a href={`/reservar/?s=${s.calSlug}`} class="link-underline services__book">Reservar →</a></p>
-        </li>
-      ))}
-    </ol>
+  <section class="band wrap" data-reveal>
+    <p class="eyebrow">Servicios y reservas</p>
+    <p class="band__text display">{site.servicesIntro}</p>
+    <div class="band__btns">
+      <a href="/reservar/" class="btn">Reservar</a>
+      <a href="/como-trabajo/" class="btn btn--ghost">Cómo trabajo</a>
+    </div>
   </section>
 </Base>
 
@@ -120,11 +119,11 @@ const spans = ['wide', 'narrow low', 'narrow', 'wide low'];
   }
   .hero__content a { pointer-events: auto; }
   .hero__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
-  .hero__lede {
-    margin: 0; font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 2.4rem); line-height: 1.05;
-  }
-  .hero__lede em { font-style: italic; opacity: 0.8; }
-  .hero__loc { margin: 0; text-align: right; font-size: 0.8rem; letter-spacing: 0.06em; line-height: 1.7; opacity: 0.85; }
+  .hero__title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1; }
+  .hero__sub { margin: 0.6rem 0 0; font-size: 0.85rem; letter-spacing: 0.04em; opacity: 0.85; max-width: 32ch; }
+  .hero__aside { max-width: 34ch; text-align: right; }
+  .hero__text { margin: 0; font-size: 0.95rem; line-height: 1.5; opacity: 0.9; }
+  .hero__btns { display: flex; gap: 0.6rem; justify-content: flex-end; margin-top: 1rem; pointer-events: auto; }
   .hero__mark {
     margin: 0;
     font-family: var(--sans);
@@ -204,8 +203,15 @@ const spans = ['wide', 'narrow low', 'narrow', 'wide low'];
     /* En vertical: texto arriba, foto completa al medio, marca abajo */
     .hero__top { margin-bottom: auto; }
   }
+  .band { padding-top: clamp(6rem, 14vw, 11rem); }
+  .band .eyebrow { border-top: 1px solid var(--line); padding-top: 1.25rem; margin: 0 0 1.5rem; }
+  .band__text { font-size: clamp(2rem, 5vw, 4.4rem); max-width: 18ch; margin: 0; }
+  .band__btns { display: flex; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap; }
+
   @media (max-width: 720px) {
-    .hero__loc { display: none; }
+    .hero__top { flex-direction: column; gap: 1rem; }
+    .hero__aside { text-align: left; }
+    .hero__btns { justify-content: flex-start; }
     .hero__bar { grid-template-columns: 1fr auto; }
     .hero__progress { grid-column: 1 / -1; grid-row: 2; }
     .intro { grid-template-columns: 1fr; gap: 1rem; }

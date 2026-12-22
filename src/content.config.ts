@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-export const CATEGORIES = ['Editorial', 'Campaña', 'Retrato', 'Rodajes', 'Eventos'] as const;
+export const CATEGORIES = ['Editorial', 'Retrato', 'Campaña', 'Artistas en escena', 'Eventos', 'Rodajes'] as const;
 
 const photo = z.object({
   src: z.string(),

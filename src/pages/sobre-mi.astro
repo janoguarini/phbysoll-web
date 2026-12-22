@@ -10,11 +10,12 @@ const portrait = site.portrait || trabajos.find((t) => t.id === 'mas-alla-del-in
 const paragraphs = site.bio.split(/\n\s*\n/).filter(Boolean);
 const categories = [...new Set(trabajos.map((t) => t.data.category))];
 ---
-<Base title="Sobre mí" description={`Sobre ${site.name}: ${site.tagline.toLowerCase()} en ${site.location}.`} image={portrait}>
+<Base title="Sobre mí" description={`Sobre ${site.fullName || site.name}: ${site.role.toLowerCase()} en ${site.location}.`} image={portrait}>
   <section class="about wrap">
     <div class="about__aside">
       <p class="eyebrow" data-reveal>Sobre mí</p>
       <h1 class="display about__title" data-reveal>{site.fullName || site.name}</h1>
+      <p class="about__role" data-reveal>{site.role} · {site.location}</p>
       {portrait && (
         <div class="about__portrait" data-reveal>
           <Photo src={portrait} alt={site.portrait ? `Retrato de ${site.fullName || site.name}` : `Trabajo de ${site.name}`} fit eager sizes="(max-width: 900px) 100vw, 40vw" />
@@ -31,7 +32,7 @@ const categories = [...new Set(trabajos.map((t) => t.data.category))];
         <h2 class="eyebrow">Servicios</h2>
         <ul class="list">
           {site.services.map((s) => (
-            <li><span class="list__title">{s.title}</span><span class="list__text">{s.text}</span></li>
+            <li><a href={`/reservar/?s=${s.calSlug}`} class="list__title">{s.title}</a><span class="list__text">{s.details}</span></li>
           ))}
         </ul>
       </div>
@@ -56,7 +57,7 @@ const categories = [...new Set(trabajos.map((t) => t.data.category))];
       )}
 
       <div class="block" data-reveal>
-        <a href="/contacto/" class="cta display">Trabajemos juntos <em>→</em></a>
+        <a href="/reservar/" class="cta display">Trabajemos juntos <em>→</em></a>
       </div>
     </div>
   </section>
@@ -68,7 +69,8 @@ const categories = [...new Set(trabajos.map((t) => t.data.category))];
     padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 7rem));
   }
   .about__aside { position: sticky; top: calc(var(--header-h) + 1rem); align-self: start; }
-  .about__title { font-size: clamp(3.5rem, 9vw, 8rem); margin: 0.5rem 0 2rem; }
+  .about__title { font-size: clamp(3.5rem, 9vw, 8rem); margin: 0.5rem 0 0.5rem; }
+  .about__role { margin: 0 0 2rem; color: var(--muted); font-size: 0.85rem; letter-spacing: 0.06em; }
   .about__portrait { aspect-ratio: 4 / 5; overflow: hidden; background: var(--placeholder); }
   .about__body { padding-top: clamp(0rem, 10vw, 9rem); }
   .about__bio p { margin: 0 0 1.25rem; color: #cfccc4; font-size: 1.05rem; max-width: 58ch; white-space: pre-line; }

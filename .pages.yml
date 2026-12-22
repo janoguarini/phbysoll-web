@@ -27,7 +27,7 @@ content:
         type: select
         required: true
         options:
-          values: [Editorial, Campaña, Retrato, Rodajes, Eventos]
+          values: [Editorial, Retrato, Campaña, Artistas en escena, Eventos, Rodajes]
       - { name: order, label: Orden (1 = primero), type: number, default: 99 }
       - { name: featured, label: Destacado en el inicio, type: boolean, default: false }
       - { name: hidden, label: Ocultar de la web, type: boolean, default: false }
@@ -50,18 +50,26 @@ content:
     format: json
     fields:
       - { name: name, label: Nombre de marca, type: string }
-      - { name: fullName, label: Nombre y apellido (opcional), type: string }
-      - { name: tagline, label: Bajada, type: string }
+      - { name: fullName, label: Nombre, type: string }
+      - { name: role, label: "Título (ej. Fotógrafa y filmmaker)", type: string }
+      - { name: tagline, label: Bajada corta, type: string }
+      - { name: seoTitle, label: Título para Google y la pestaña, type: string }
       - { name: description, label: Descripción para Google, type: text }
       - { name: location, label: Ubicación, type: string }
+      - { name: heroSubtitle, label: "Inicio: subtítulo", type: string }
+      - { name: heroText, label: "Inicio: texto", type: text }
+      - { name: worksIntro, label: "Trabajos: texto", type: text }
       - { name: email, label: Email, type: string }
       - { name: instagram, label: Usuario de Instagram (sin @), type: string }
-      - { name: calUser, label: "Usuario de Cal.com (ej. phbysoll) — activa el calendario de reservas", type: string }
       - { name: whatsapp, label: "WhatsApp (con código de país, ej. 5491112345678)", type: string }
+      - { name: calUser, label: "Usuario de Cal.com — activa el calendario de reservas", type: string }
       - { name: available, label: Mostrar "disponible", type: boolean }
       - { name: availabilityText, label: Texto de disponibilidad, type: string }
+      - { name: contactText, label: "Contacto: texto", type: text }
+      - { name: footerLine, label: Pie de página, type: string }
       - { name: portrait, label: Foto para "Sobre mí", type: image }
       - { name: bio, label: Biografía, type: text }
+      - { name: servicesIntro, label: "Servicios: texto de entrada", type: text }
       - name: services
         label: Servicios
         type: object
@@ -69,5 +77,56 @@ content:
         fields:
           - { name: title, label: Servicio, type: string }
           - { name: text, label: Descripción, type: text }
-          - { name: duration, label: "Duración (texto, ej. 2 h)", type: string }
-          - { name: calSlug, label: "Evento de Cal.com (slug, ej. book-modelos)", type: string }
+          - { name: details, label: "Duración y entrega (ej. 2 horas · 20 fotos)", type: string }
+          - { name: price, label: "Precio (ej. Desde $170.000)", type: string }
+          - { name: duration, label: Duración corta, type: string }
+          - { name: calSlug, label: "Evento de Cal.com (slug)", type: string }
+          - name: options
+            label: Opciones (solo si tiene variantes, ej. Eventos)
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Opción, type: string }
+              - { name: details, label: Detalle, type: string }
+              - { name: price, label: Precio, type: string }
+      - name: extras
+        label: Adicionales de edición
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Adicional, type: string }
+          - { name: price, label: Precio, type: string }
+      - { name: servicesNote, label: "Servicios: aclaración de precios", type: text }
+      - { name: servicesClosing, label: "Servicios: frase de cierre", type: string }
+      - name: process
+        label: Cómo trabajo (pasos)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Paso, type: string }
+          - { name: text, label: Texto, type: text }
+
+  - name: videos
+    label: Videos
+    type: file
+    path: src/data/videos.json
+    format: json
+    fields:
+      - { name: intro, label: Texto de la sección, type: text }
+      - name: blocks
+        label: Bloques
+        type: object
+        list: true
+        fields:
+          - { name: title, label: "Bloque (Reel, Fashion films, ...)", type: string }
+          - name: items
+            label: Videos
+            type: object
+            list: true
+            fields:
+              - name: type
+                label: Origen
+                type: select
+                options: { values: [instagram, drive] }
+              - { name: id, label: "ID (el código del link: instagram.com/reel/ESTE/ o drive.google.com/file/d/ESTE/)", type: string }
+              - { name: title, label: Título (opcional), type: string }

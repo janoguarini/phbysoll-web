@@ -5,10 +5,16 @@ import site from '../data/site.json';
 const wa = site.whatsapp ? `https://wa.me/${site.whatsapp.replace(/\D/g, '')}` : null;
 const subject = encodeURIComponent('Consulta desde la web');
 ---
-<Base title="Contacto" description={`Contacto y presupuestos: ${site.availabilityText}`}>
+<Base title="Contacto" description={site.contactText}>
   <section class="contact wrap">
     <p class="eyebrow" data-reveal>Contacto</p>
-    <h1 class="display contact__title" data-reveal>Contame <em>tu idea</em></h1>
+    <h1 class="display contact__title" data-reveal>Hablemos</h1>
+    <p class="contact__text" data-reveal>{site.contactText}</p>
+    <div class="contact__btns" data-reveal>
+      {wa && <a href={wa} target="_blank" rel="noopener" class="btn">WhatsApp</a>}
+      <a href={`mailto:${site.email}?subject=${subject}`} class:list={['btn', { 'btn--ghost': wa }]}>Mail</a>
+      {site.instagram && <a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener" class="btn btn--ghost">Instagram</a>}
+    </div>
 
     {site.available && (
       <p class="status" data-reveal><span class="status__dot"></span>{site.availabilityText}</p>
@@ -36,22 +42,14 @@ const subject = encodeURIComponent('Consulta desde la web');
       )}
     </div>
 
-    <div class="brief" data-reveal>
-      <h2 class="eyebrow">Para presupuestar, contame</h2>
-      <ol>
-        <li>Qué tipo de proyecto es (producción, book, campaña, rodaje…)</li>
-        <li>Fecha tentativa y lugar</li>
-        <li>Para qué se van a usar las fotos</li>
-        <li>Referencias o moodboard, si tenés</li>
-      </ol>
-    </div>
   </section>
 </Base>
 
 <style>
   .contact { padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 7rem)); }
   .contact__title { font-size: clamp(3.75rem, 13vw, 11.5rem); margin-top: 0.5rem; }
-  .contact__title em { color: var(--muted); }
+  .contact__text { max-width: 46ch; margin: 1.5rem 0 0; color: #cfccc4; font-size: 1.1rem; }
+  .contact__btns { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem; }
   .status { display: flex; align-items: center; gap: 0.7rem; margin: 2rem 0 0; font-size: 0.95rem; }
   .status__dot {
     width: 8px; height: 8px; border-radius: 50%; background: #7bd88f;

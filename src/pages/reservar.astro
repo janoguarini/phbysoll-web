@@ -2,96 +2,136 @@
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 
-const services = site.services.filter((s) => s.calSlug);
-const ready = Boolean(site.calUser) && services.length > 0;
+type Service = (typeof site.services)[number] & { options?: { label: string; details: string; price: string }[] };
+const services = site.services as Service[];
+const ready = Boolean(site.calUser) && services.some((s) => s.calSlug);
 ---
 <Base
-  title="Reservar"
-  description={`Reservá una sesión con ${site.name}: producciones de moda, books para modelos, campañas y fotografía de rodaje.`}
+  title="Servicios y reservas"
+  description={`Servicios y precios de ${site.name}: producciones de moda, campañas, fashion films, books, retratos, eventos, danza y música en ${site.location}.`}
 >
   <section class="book wrap">
     <header class="book__head">
-      <p class="eyebrow" data-reveal>Reservas</p>
-      <h1 class="display book__title" data-reveal>Reservá <em>tu sesión</em></h1>
-      <p class="book__lead" data-reveal>
-        Elegí el servicio y un horario disponible. Cada pedido se revisa a mano: te llega la confirmación por mail
-        cuando esté aprobado.
-      </p>
+      <p class="eyebrow" data-reveal>Servicios y reservas</p>
+      <h1 class="display book__title" data-reveal>Servicios <em>&amp; reservas</em></h1>
+      <p class="book__lead" data-reveal>{site.servicesIntro}</p>
     </header>
 
     <div class="book__grid">
-      <ol class="services" role="tablist" aria-label="Servicios" data-services>
+      <ol class="services" data-services>
         {services.map((s, i) => (
-          <li>
-            <button
-              class:list={['service', { 'is-active': i === 0 }]}
-              role="tab"
-              aria-selected={i === 0 ? 'true' : 'false'}
-              data-slug={s.calSlug}
-            >
-              <span class="service__n">{String(i + 1).padStart(2, '0')}</span>
-              <span class="service__body">
-                <span class="service__title display">{s.title}</span>
-                <span class="service__meta">{s.duration}</span>
-                <span class="service__text">{s.text}</span>
-              </span>
-            </button>
+          <li class:list={['service', { 'is-active': i === 0 }]} data-slug={s.calSlug}>
+            <span class="service__n">{String(i + 1).padStart(2, '0')}</span>
+            <div class="service__body">
+              <div class="service__top">
+                <h2 class="service__title display">{s.title}</h2>
+                {!s.options && <span class="service__price">{s.price}</span>}
+              </div>
+              <p class="service__text">{s.text}</p>
+              {s.options ? (
+                <ul class="service__opts">
+                  {s.options.map((o) => (
+                    <li><span><b>{o.label}:</b> {o.details}</span><span class="service__price">{o.price}</span></li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="service__details">{s.details}</p>
+              )}
+              {s.calSlug && (
+                <button class="service__book" data-book={s.calSlug} aria-controls="cal-embed">
+                  Reservar <span aria-hidden="true">→</span>
+                </button>
+              )}
+            </div>
           </li>
         ))}
       </ol>
 
-      <div class="cal" data-reveal>
+      <div class="cal" id="calendario">
+        <p class="cal__label eyebrow">Calendario · <span data-cal-title>{services[0]?.title}</span></p>
         {ready ? (
-          <div id="cal-embed" class="cal__embed" data-cal-user={site.calUser} data-cal-first={services[0]?.calSlug}>
+          <div id="cal-embed" class="cal__embed" data-cal-user={site.calUser}>
             <p class="cal__loading">Cargando calendario…</p>
           </div>
         ) : (
           <div class="cal__empty">
             <p class="display">El calendario online llega muy pronto.</p>
-            <p>Mientras tanto, escribime y coordinamos la fecha:</p>
             <a href={`mailto:${site.email}?subject=${encodeURIComponent('Reserva de sesión')}`} class="link-underline">{site.email}</a>
           </div>
         )}
+        <p class="cal__note">Cada pedido se revisa a mano: te llega la confirmación por mail cuando esté aprobado.</p>
       </div>
     </div>
+
+    <section class="extras" aria-labelledby="extras-title" data-reveal>
+      <h2 id="extras-title" class="eyebrow">Adicionales de edición (desde)</h2>
+      <ul class="extras__list">
+        {site.extras.map((e) => <li><span>{e.label}</span><span>{e.price}</span></li>)}
+      </ul>
+      <p class="extras__note">{site.servicesNote}</p>
+    </section>
+
+    <section class="closing" data-reveal>
+      <p class="display closing__text">{site.servicesClosing}</p>
+      <a href="#calendario" class="btn">Reservar</a>
+    </section>
   </section>
 </Base>
 
 <style>
   .book { padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 7rem)); }
-  .book__title { font-size: clamp(3.5rem, 12vw, 10.5rem); margin-top: 0.5rem; }
+  .book__title { font-size: clamp(3.25rem, 10vw, 9rem); margin-top: 0.5rem; }
   .book__title em { color: var(--muted); }
-  .book__lead { max-width: 48ch; margin: 1.75rem 0 0; color: #cfccc4; font-size: 1.05rem; }
+  .book__lead { max-width: 44ch; margin: 1.75rem 0 0; color: #cfccc4; font-size: 1.15rem; }
   .book__grid {
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 4vw, 4rem);
+    display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2rem, 4vw, 4rem);
     margin-top: clamp(3rem, 7vw, 5.5rem); align-items: start;
   }
-  .services { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); position: sticky; top: calc(var(--header-h) + 1rem); }
+  .services { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .service {
-    width: 100%; text-align: left;
     display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem;
-    padding: 1.4rem 0; border-bottom: 1px solid var(--line);
-    color: var(--muted); transition: color 0.35s var(--ease);
+    padding: 1.6rem 0; border-bottom: 1px solid var(--line);
+    transition: background 0.4s var(--ease);
   }
-  .service:hover, .service.is-active { color: var(--fg); }
-  .service__n { font-size: 0.8rem; padding-top: 0.6rem; font-variant-numeric: tabular-nums; }
-  .service__body { display: flex; flex-direction: column; gap: 0.35rem; }
-  .service__title { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
-  .service__meta { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
-  .service__text {
-    font-size: 0.92rem; color: var(--muted); max-width: 40ch;
-    display: grid; grid-template-rows: 0fr; overflow: hidden; transition: grid-template-rows 0.5s var(--ease);
+  .service.is-active .service__title { color: var(--fg); }
+  .service__n { font-size: 0.8rem; padding-top: 0.55rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .service__top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+  .service__title { font-size: clamp(1.6rem, 2.5vw, 2.2rem); color: #cfccc4; transition: color 0.3s var(--ease); }
+  .service__price { font-size: 0.9rem; white-space: nowrap; color: var(--fg); font-variant-numeric: tabular-nums; }
+  .service__text { margin: 0.5rem 0 0; color: #bdb9b1; font-size: 0.95rem; max-width: 52ch; }
+  .service__details { margin: 0.6rem 0 0; font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .service__opts { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.4rem; font-size: 0.88rem; color: #bdb9b1; }
+  .service__opts li { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .service__opts b { font-weight: 500; color: var(--fg); }
+  .service__book {
+    margin-top: 1rem; font-size: 0.85rem; padding: 0.5rem 1rem; border: 1px solid var(--line); border-radius: 999px;
+    transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
   }
-  .service.is-active .service__text { grid-template-rows: 1fr; }
-  .cal { min-height: 640px; border: 1px solid var(--line); background: var(--bg-2); }
-  .cal__embed { width: 100%; min-height: 640px; overflow: auto; }
+  .service__book:hover, .service.is-active .service__book { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+  .cal { position: sticky; top: calc(var(--header-h) + 1rem); }
+  .cal__label { margin: 0 0 0.75rem; }
+  .cal__label span { color: var(--fg); }
+  .cal__embed { width: 100%; min-height: 620px; border: 1px solid var(--line); background: var(--bg-2); overflow: auto; }
   .cal__loading { padding: 2rem; color: var(--muted); font-size: 0.9rem; }
-  .cal__empty { padding: clamp(2rem, 5vw, 3.5rem); display: flex; flex-direction: column; gap: 1rem; }
-  .cal__empty .display { font-size: clamp(1.8rem, 3vw, 2.6rem); }
-  .cal__empty p { margin: 0; color: #cfccc4; }
-  @media (max-width: 900px) {
+  .cal__empty { padding: 2.5rem; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 1rem; }
+  .cal__empty .display { font-size: 2rem; margin: 0; }
+  .cal__note { margin: 0.8rem 0 0; font-size: 0.8rem; color: var(--muted); }
+
+  .extras { margin-top: clamp(5rem, 10vw, 8rem); max-width: 52rem; }
+  .extras h2 { margin: 0 0 1rem; font-weight: 400; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+  .extras__list { list-style: none; margin: 0; padding: 0; }
+  .extras__list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--line); font-size: 0.98rem; }
+  .extras__list li span:last-child { color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .extras__list li span:first-child { color: #cfccc4; }
+  .extras__note { margin: 1.25rem 0 0; font-size: 0.85rem; color: var(--muted); max-width: 60ch; }
+
+  .closing { margin-top: clamp(5rem, 10vw, 8rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .closing__text { font-size: clamp(2rem, 4.5vw, 3.6rem); margin: 0; max-width: 20ch; }
+
+  @media (max-width: 960px) {
     .book__grid { grid-template-columns: 1fr; }
-    .services { position: static; }
+    .cal { position: static; }
   }
 </style>
 
@@ -131,25 +171,29 @@ const ready = Boolean(site.calUser) && services.length > 0;
     const el = document.querySelector<HTMLElement>('#cal-embed');
     const list = document.querySelector<HTMLElement>('[data-services]');
     if (!list) return;
-    const buttons = [...list.querySelectorAll<HTMLButtonElement>('[data-slug]')];
+    const items = [...list.querySelectorAll<HTMLElement>('[data-slug]')];
+    const title = document.querySelector<HTMLElement>('[data-cal-title]');
+    const narrow = () => matchMedia('(max-width: 960px)').matches;
 
-    const select = (slug: string) => {
-      buttons.forEach((b) => {
-        const on = b.dataset.slug === slug;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', String(on));
-      });
+    const select = (slug: string, scroll = false) => {
+      items.forEach((it) => it.classList.toggle('is-active', it.dataset.slug === slug));
+      const item = items.find((it) => it.dataset.slug === slug);
+      if (title && item) title.textContent = item.querySelector('.service__title')?.textContent ?? '';
       if (el) render(el, slug);
       const u = new URL(location.href);
       u.searchParams.set('s', slug);
       history.replaceState(history.state, '', u);
+      // En celular el calendario queda debajo de la lista: lo llevamos a la vista
+      if (scroll && narrow()) document.getElementById('calendario')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
     if (el && cal()) setupCal();
-    buttons.forEach((b) => b.addEventListener('click', () => select(b.dataset.slug!)));
+    list.querySelectorAll<HTMLButtonElement>('[data-book]').forEach((b) =>
+      b.addEventListener('click', () => select(b.dataset.book!, true)),
+    );
     const fromUrl = new URL(location.href).searchParams.get('s');
-    const first = buttons.find((b) => b.dataset.slug === fromUrl)?.dataset.slug ?? buttons[0]?.dataset.slug;
-    if (first) select(first);
+    const first = items.find((it) => it.dataset.slug === fromUrl)?.dataset.slug ?? items[0]?.dataset.slug;
+    if (first) select(first, Boolean(fromUrl));
   }
   document.addEventListener('astro:page-load', init);
 </script>

@@ -12,7 +12,7 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description = site.description, image, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} — ${site.name}` : `${site.name} · ${site.tagline}`;
+const fullTitle = title ? `${title} · ${site.name}` : site.seoTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ? new URL(image, Astro.site).href : undefined;
 
@@ -20,13 +20,14 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: site.name,
+  founder: { '@type': 'Person', name: site.fullName || site.name, jobTitle: site.role },
   description: site.description,
   url: Astro.site?.href,
   email: site.email,
   areaServed: site.location,
   image: ogImage,
   sameAs: site.instagram ? [`https://instagram.com/${site.instagram}`] : [],
-  knowsAbout: ['Fotografía de moda', 'Fotografía editorial', 'Retrato', 'Fotografía de rodaje'],
+  knowsAbout: ['Fotografía de moda', 'Retrato', 'Filmmaking', 'Fashion films', 'Fotografía de eventos', 'Fotografía de danza y música'],
 };
 ---
 <!doctype html>

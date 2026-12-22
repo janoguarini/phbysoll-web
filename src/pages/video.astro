@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import videos from '../data/videos.json';
+
+// Solo se muestran los bloques que tienen videos (p. ej. "Reel" aparece cuando se cargue).
+const blocks = videos.blocks.filter((b) => b.items.length > 0);
+
+const embed = (v: { type: string; id: string }) =>
+  v.type === 'drive'
+    ? `https://drive.google.com/file/d/${v.id}/preview`
+    : `https://www.instagram.com/reel/${v.id}/embed`;
+const link = (v: { type: string; id: string }) =>
+  v.type === 'drive' ? `https://drive.google.com/file/d/${v.id}/view` : `https://www.instagram.com/reel/${v.id}/`;
+const thumb = (v: { type: string; id: string }) =>
+  v.type === 'drive' ? `https://drive.google.com/thumbnail?id=${v.id}&sz=w1600` : null;
+---
+<Base title="Video" description={`Video: ${videos.intro}`}>
+  <section class="page wrap">
+    <p class="eyebrow" data-reveal>Filmmaking</p>
+    <h1 class="display page__title" data-reveal>Video</h1>
+    <p class="page__lead" data-reveal>{videos.intro}</p>
+    <nav class="jump" aria-label="Bloques de video" data-reveal>
+      {blocks.map((b) => <a href={`#${b.title.toLowerCase().replace(/\s+/g, '-')}`} class="link-underline">{b.title}</a>)}
+    </nav>
+  </section>
+
+  {blocks.map((b) => (
+    <section class="block wrap" id={b.title.toLowerCase().replace(/\s+/g, '-')} aria-label={b.title}>
+      <header class="block__head" data-reveal>
+        <h2 class="display block__title">{b.title}</h2>
+        <span class="eyebrow">{b.items.length} {b.items.length === 1 ? 'video' : 'videos'}</span>
+      </header>
+      <div class="rail">
+        {b.items.map((v) => (
+          <figure class:list={['clip', `clip--${v.type}`]} data-reveal>
+            {v.type === 'instagram' ? (
+              /* Instagram muestra su propia portada: se carga cuando se acerca al scroll */
+              <iframe src={embed(v)} loading="lazy" title={`Reel de ${b.title}`} allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            ) : (
+              /* Drive: miniatura liviana y el reproductor se carga recién al tocar */
+              <button class="clip__facade" data-src={embed(v)} aria-label={`Reproducir ${'title' in v && v.title ? v.title : b.title}`}>
+                {thumb(v) && <img src={thumb(v)!} alt="" loading="lazy" decoding="async" onerror="this.remove()" />}
+                <span class="clip__play" aria-hidden="true">▶</span>
+              </button>
+            )}
+            <figcaption class="clip__cap">
+              <span>{'title' in v && v.title ? v.title : v.type === 'instagram' ? 'Reel' : 'Video'}</span>
+              <a href={link(v)} target="_blank" rel="noopener" class="link-underline">
+                {v.type === 'instagram' ? 'Ver en Instagram' : 'Abrir'}
+              </a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="cta wrap" data-reveal>
+    <p class="display cta__text">¿Tenés un proyecto audiovisual?</p>
+    <a href="/contacto/" class="btn">Consultar por un video</a>
+  </section>
+</Base>
+
+<style>
+  .page { padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 7rem)); }
+  .page__title { font-size: clamp(4rem, 14vw, 12rem); margin-top: 0.5rem; }
+  .page__lead { max-width: 46ch; margin: 1.5rem 0 0; color: #cfccc4; font-size: 1.1rem; }
+  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 2rem; font-size: 0.9rem; }
+
+  .block { padding-top: clamp(4rem, 9vw, 7rem); }
+  .block__head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 1px solid var(--line); padding-top: 1.25rem; margin-bottom: 1.5rem;
+  }
+  .block__title { font-size: clamp(2.2rem, 5vw, 4rem); }
+
+  .rail {
+    display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory;
+    padding-bottom: 1rem; scrollbar-width: thin; scrollbar-color: #333 transparent;
+  }
+  .clip { margin: 0; flex: none; scroll-snap-align: start; }
+  .clip--instagram { width: clamp(260px, 24vw, 340px); }
+  .clip--drive { width: clamp(300px, 52vw, 820px); }
+  .clip__facade {
+    position: relative; display: block; width: 100%; overflow: hidden; cursor: pointer;
+    background: radial-gradient(circle at 30% 30%, #2a2622, #0f0f0e);
+  }
+  .clip--instagram .clip__facade { aspect-ratio: 9 / 16; }
+  .clip--drive .clip__facade { aspect-ratio: 16 / 9; }
+  .clip__facade img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .clip__facade:hover img { transform: scale(1.03); }
+  .clip__play {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255, 255, 255, 0.92); color: #000; font-size: 1rem; padding-left: 3px;
+    transition: transform 0.4s var(--ease);
+  }
+  .clip__facade:hover .clip__play { transform: translate(-50%, -50%) scale(1.08); }
+  .clip iframe { display: block; width: 100%; border: 0; background: #000; }
+  .clip--instagram iframe { height: clamp(520px, 44vw, 640px); background: #fff; }
+  .clip--drive iframe { aspect-ratio: 16 / 9; }
+  .clip__cap { display: flex; justify-content: space-between; gap: 1rem; padding-top: 0.7rem; font-size: 0.8rem; color: var(--muted); }
+
+  .cta { padding-top: clamp(5rem, 10vw, 8rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .cta__text { font-size: clamp(2rem, 4.5vw, 3.6rem); margin: 0; }
+</style>
+
+<script>
+  function initVideos() {
+    document.querySelectorAll<HTMLButtonElement>('.clip__facade').forEach((b) =>
+      b.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = b.dataset.src!;
+        f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+        f.allowFullscreen = true;
+        f.title = b.getAttribute('aria-label') || 'Video';
+        b.replaceWith(f);
+      }),
+    );
+  }
+  document.addEventListener('astro:page-load', initVideos);
+</script>

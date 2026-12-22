@@ -1,14 +1,16 @@
 ---
 import site from '../data/site.json';
 const year = new Date().getFullYear();
+// En Servicios y reservas la página ya cierra con su propio llamado a reservar.
+const showCta = !Astro.url.pathname.startsWith('/reservar');
 ---
 <footer class="footer wrap">
-  <div class="footer__cta" data-reveal>
-    <p class="eyebrow">¿Tenés un proyecto? Elegí servicio y fecha</p>
-    <a href="/reservar/" class="footer__big display">Reservá <em>→</em></a>
-  </div>
+  {showCta && (<div class="footer__cta" data-reveal>
+    <p class="eyebrow">{site.servicesClosing}</p>
+    <a href="/reservar/" class="footer__big display">Reservar <em>→</em></a>
+  </div>)}
   <div class="footer__row">
-    <span>© {year} {site.name}</span>
+    <span>© {year} {site.footerLine}</span>
     <div class="footer__links">
       <a class="link-underline" href={`mailto:${site.email}`}>{site.email}</a>
       {site.instagram && (

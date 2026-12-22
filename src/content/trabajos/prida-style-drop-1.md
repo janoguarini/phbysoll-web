@@ -1,7 +1,7 @@
 ---
 title: "Prida Style — Drop #1"
 category: Campaña
-order: 7
+order: 5
 featured: true
 cover: "https://images.pixieset.com/967988101/ca48162bdd1273dc07f00debbdd3bd14-xxlarge.jpeg"
 credits: "Marca: Prida Style"

@@ -1,8 +1,8 @@
 ---
 title: "Recibida — Ian"
 category: Eventos
-order: 13
-featured: false
+order: 7
+featured: true
 cover: "https://images.pixieset.com/137070221/fb032e53764f1b47af13e34e91b56ead-xxlarge.JPG"
 credits: ""
 description: "Cobertura de recibida."

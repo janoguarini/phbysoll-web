@@ -1,7 +1,7 @@
 ---
 title: "Produ de moda × @pilarxfolio"
 category: Editorial
-order: 8
+order: 10
 featured: false
 cover: "https://images.pixieset.com/188053711/3ab472abec433d4a1a53976bc7a2bda7-xxlarge.jpg"
 credits: "Modelo: @pilarxfolio"

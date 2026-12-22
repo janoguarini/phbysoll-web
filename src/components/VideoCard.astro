@@ -1,0 +1,38 @@
+---
+import videos from '../data/videos.json';
+
+interface Props { index?: number; aspect?: string }
+const { index, aspect = '4 / 5' } = Astro.props;
+// Portada: primer video de Drive (Drive genera una miniatura pública del archivo compartido).
+const drive = videos.blocks.flatMap((b) => b.items).find((v) => v.type === 'drive');
+const thumb = drive ? `https://drive.google.com/thumbnail?id=${drive.id}&sz=w1600` : null;
+const n = index !== undefined ? String(index + 1).padStart(2, '0') : null;
+---
+<a href="/video/" class="vcard" data-cursor="Ver">
+  <div class="vcard__media" style={`aspect-ratio:${aspect}`}>
+    {thumb && <img src={thumb} alt="Video" loading="lazy" decoding="async" onerror="this.remove()" />}
+    <span class="vcard__play" aria-hidden="true">▶</span>
+  </div>
+  <div class="vcard__meta">
+    <h3 class="vcard__title">Video</h3>
+    <span class="vcard__cat">{n && <span class="vcard__n">{n}</span>}Fashion films · Danza · Eventos</span>
+  </div>
+</a>
+
+<style>
+  .vcard { display: block; }
+  .vcard__media { position: relative; overflow: hidden; background: radial-gradient(circle at 30% 30%, #2a2622, #0f0f0e); }
+  .vcard__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+  .vcard:hover .vcard__media img { transform: scale(1.035); }
+  .vcard__play {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255, 255, 255, 0.92); color: #000; font-size: 1.1rem; padding-left: 4px;
+    transition: transform 0.5s var(--ease);
+  }
+  .vcard:hover .vcard__play { transform: translate(-50%, -50%) scale(1.08); }
+  .vcard__meta { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: 0.9rem; }
+  .vcard__title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.35rem, 2.2vw, 1.9rem); line-height: 1.1; }
+  .vcard__cat { flex-shrink: 0; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .vcard__n { margin-right: 0.75rem; opacity: 0.6; }
+</style>

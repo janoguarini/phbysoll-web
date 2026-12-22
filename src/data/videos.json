@@ -1,0 +1,79 @@
+{
+  "intro": "Narrativa en movimiento: fashion films, performance y cobertura audiovisual.",
+  "blocks": [
+    {
+      "title": "Reel",
+      "items": []
+    },
+    {
+      "title": "Fashion films",
+      "items": [
+        {
+          "type": "instagram",
+          "id": "DRvprs3jU7a"
+        },
+        {
+          "type": "instagram",
+          "id": "DJ7iPBJJ7LR"
+        },
+        {
+          "type": "instagram",
+          "id": "C6AQIbApw6N"
+        },
+        {
+          "type": "instagram",
+          "id": "C9OThUVuhMC"
+        },
+        {
+          "type": "instagram",
+          "id": "DKfGMYZxmS7"
+        },
+        {
+          "type": "instagram",
+          "id": "DgasoO4hs2k"
+        }
+      ]
+    },
+    {
+      "title": "Danza y música",
+      "items": [
+        {
+          "type": "drive",
+          "id": "1axyIyMP-Np6FS3qo0ilN-R1u0_WGuJlg",
+          "title": "Into You"
+        },
+        {
+          "type": "drive",
+          "id": "1MqB16mwOqZ-SgpPQGprqQIRSjzWFMSoB",
+          "title": "La Guarida Dance"
+        },
+        {
+          "type": "instagram",
+          "id": "DJ7kuzkpU2-"
+        },
+        {
+          "type": "instagram",
+          "id": "DdHxQ9DCWR3"
+        },
+        {
+          "type": "instagram",
+          "id": "DdH66fXSHur"
+        }
+      ]
+    },
+    {
+      "title": "Eventos",
+      "items": [
+        {
+          "type": "drive",
+          "id": "1ED9uiaf8F8G1o1-gnpTvRbf4eqWMS75Q",
+          "title": "Entrada XV"
+        },
+        {
+          "type": "instagram",
+          "id": "DIy1k_CJLSt"
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 ---
 title: "Los ojos del peligro"
 category: Editorial
-order: 3
-featured: true
+order: 8
+featured: false
 cover: "https://images.pixieset.com/230865711/06f35cd1719041d278cac601ed511ef6-xxlarge.jpg"
 credits: "Modelo: @pilarxfolio"
 description: "Producción de moda para el portfolio de @pilarxfolio."

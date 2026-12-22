@@ -1,8 +1,8 @@
 ---
 title: "Despertar de la falsa realidad"
 category: Editorial
-order: 5
-featured: true
+order: 9
+featured: false
 cover: "https://images.pixieset.com/230153711/c0cf32e9343cc5b0f04cca39bc8fe042-xxlarge.jpg"
 credits: "Modelo: @portf_julieta"
 description: "Producción de moda para el portfolio de @portf_julieta."

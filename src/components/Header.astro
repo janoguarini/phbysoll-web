@@ -2,21 +2,28 @@
 import site from '../data/site.json';
 const path = Astro.url.pathname;
 const links = [
+  { href: '/', label: 'Inicio' },
   { href: '/trabajos/', label: 'Trabajos' },
+  { href: '/video/', label: 'Video' },
+  { href: '/como-trabajo/', label: 'Cómo trabajo' },
   { href: '/sobre-mi/', label: 'Sobre mí' },
   { href: '/contacto/', label: 'Contacto' },
 ];
-const cta = { href: '/reservar/', label: 'Reservar' };
-const isActive = (href: string) => path.startsWith(href);
+const cta = { href: '/reservar/', label: 'Servicios y reservas' };
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 <header class="header" data-header>
   <div class="header__inner wrap">
     <a href="/" class="brand" aria-label={`${site.name} — inicio`}>{site.name}</a>
     <nav class="nav" aria-label="Principal">
-      {links.map((l) => (
+      {links.slice(0, 3).map((l) => (
         <a href={l.href} class:list={['nav__link', { 'is-active': isActive(l.href) }]}>{l.label}</a>
       ))}
-      <a href={cta.href} class:list={['nav__cta', { 'is-active': isActive(cta.href) }]}>{cta.label}</a>
+      <a href={cta.href} class:list={['nav__link', { 'is-active': isActive(cta.href) }]}>{cta.label}</a>
+      {links.slice(3).map((l) => (
+        <a href={l.href} class:list={['nav__link', { 'is-active': isActive(l.href) }]}>{l.label}</a>
+      ))}
+      <a href={cta.href} class:list={['nav__cta', { 'is-active': isActive(cta.href) }]}>Reservar</a>
     </nav>
     <button class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
       <span class="sr-only">Menú</span>
@@ -26,9 +33,9 @@ const isActive = (href: string) => path.startsWith(href);
   </div>
   <div class="mobile-menu" id="mobile-menu" data-menu>
     <nav class="mobile-menu__nav" aria-label="Menú móvil">
-      <a href="/" class="display">Inicio</a>
-      {links.map((l) => <a href={l.href} class="display">{l.label}</a>)}
-      <a href={cta.href} class="display"><em>{cta.label} →</em></a>
+      {links.slice(0, 3).map((l) => <a href={l.href} class="display">{l.label}</a>)}
+      <a href={cta.href} class="display"><em>{cta.label}</em></a>
+      {links.slice(3).map((l) => <a href={l.href} class="display">{l.label}</a>)}
     </nav>
     <div class="mobile-menu__foot">
       <a href={`mailto:${site.email}`}>{site.email}</a>
@@ -61,7 +68,7 @@ const isActive = (href: string) => path.startsWith(href);
     letter-spacing: 0.22em;
     font-size: 0.9rem;
   }
-  .nav { display: flex; gap: clamp(1.25rem, 3vw, 2.5rem); }
+  .nav { display: flex; gap: clamp(1rem, 2vw, 2rem); }
   .nav__link {
     font-size: 0.85rem;
     letter-spacing: 0.04em;
@@ -97,10 +104,10 @@ const isActive = (href: string) => path.startsWith(href);
   }
   .menu-open .mobile-menu { opacity: 1; pointer-events: auto; }
   .mobile-menu__nav { display: flex; flex-direction: column; gap: 0.5rem; }
-  .mobile-menu__nav a { font-size: clamp(2.75rem, 12vw, 4rem); }
+  .mobile-menu__nav a { font-size: clamp(2.2rem, 10vw, 3.4rem); }
   .mobile-menu__foot { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.85rem; }
 
-  @media (max-width: 720px) {
+  @media (max-width: 1100px) {
     .nav { display: none; }
     .menu-btn { display: block; }
   }

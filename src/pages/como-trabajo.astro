@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="Cómo trabajo" description={`Cómo trabaja ${site.name}: de la consulta a la entrega, paso a paso.`}>
+  <section class="how wrap">
+    <p class="eyebrow" data-reveal>Proceso</p>
+    <h1 class="display how__title" data-reveal>Cómo <em>trabajo</em></h1>
+
+    <ol class="steps">
+      {site.process.map((s, i) => (
+        <li class="step" data-reveal>
+          <span class="step__n">{String(i + 1).padStart(2, '0')}</span>
+          <h2 class="display step__title">{s.title}</h2>
+          <p class="step__text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="how__cta" data-reveal>
+      <a href="/reservar/" class="btn">Servicios y reservas</a>
+      <a href="/contacto/" class="btn btn--ghost">Hablemos</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .how { padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 7rem)); }
+  .how__title { font-size: clamp(3.75rem, 13vw, 11rem); margin-top: 0.5rem; }
+  .how__title em { color: var(--muted); }
+  .steps { list-style: none; margin: clamp(3rem, 7vw, 5rem) 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .step {
+    display: grid; grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.3fr); gap: 1.5rem; align-items: baseline;
+    padding-block: clamp(1.4rem, 2.6vw, 2rem); border-bottom: 1px solid var(--line);
+  }
+  .step__n { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .step__title { font-size: clamp(1.8rem, 3.6vw, 3rem); }
+  .step__text { margin: 0; color: #cfccc4; font-size: 1.02rem; max-width: 46ch; }
+  .how__cta { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: clamp(3rem, 6vw, 4.5rem); }
+  @media (max-width: 720px) {
+    .step { grid-template-columns: 2.5rem 1fr; }
+    .step__text { grid-column: 2; }
+  }
+</style>
