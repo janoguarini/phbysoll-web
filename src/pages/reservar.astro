@@ -3,9 +3,14 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import site from '../data/site.json';
 
-type Service = (typeof site.services)[number] & { options?: { label: string; details: string; price: string }[]; image?: string };
+type Service = (typeof site.services)[number] & { options?: { label: string; details: string; price: string }[]; image?: string; kind?: string[] };
 const services = site.services as Service[];
 const ready = Boolean(site.calUser);
+const pick = (slug: string) => services.find((s) => s.calSlug === slug)?.image ?? services[0]?.image ?? '';
+const kinds = [
+  { id: 'foto', label: 'Foto', image: pick('producciones-de-moda') },
+  { id: 'video', label: 'Video', image: pick('danza') },
+];
 ---
 <Base title="Servicios y reservas" description={`Servicios y precios de ${site.name} en ${site.location}: moda, campañas, fashion films, books, retratos, eventos, danza y música.`}>
   <section class="book wrap">
@@ -48,20 +53,53 @@ const ready = Boolean(site.calUser);
   <div class="modal" data-modal hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal__panel">
       <header class="modal__head">
-        <p class="display modal__title" id="modal-title" data-modal-title></p>
+        <div>
+          <button class="modal__back" data-back hidden>← Volver</button>
+          <p class="display modal__title" id="modal-title" data-modal-title>¿Qué necesitás?</p>
+        </div>
         <button class="modal__close" data-modal-close aria-label="Cerrar">✕</button>
       </header>
-      <div class="modal__chips" role="tablist" aria-label="Servicio">
-        {services.map((s) => (
-          <button class="chip" role="tab" data-chip={s.calSlug} data-title={s.title}>{s.title}</button>
-        ))}
+
+      {/* Paso 1: Foto o Video */}
+      <div class="step" data-step="kind">
+        <div class="kinds">
+          {kinds.map((k) => (
+            <button class="kind" data-kind={k.id}>
+              <span class="kind__media"><Photo src={k.image} alt="" fit sizes="(max-width: 640px) 100vw, 480px" /></span>
+              <span class="kind__label display">{k.label}</span>
+              <span class="kind__count">{services.filter((s) => s.kind?.includes(k.id)).length} servicios</span>
+            </button>
+          ))}
+        </div>
       </div>
-      {ready ? (
-        <div id="cal-embed" class="modal__cal" data-cal-user={site.calUser}></div>
-      ) : (
-        <p class="modal__empty">Escribime a <a href={`mailto:${site.email}`} class="link-underline">{site.email}</a> y coordinamos la fecha.</p>
-      )}
-      <p class="modal__note">Te confirmo por mail cada reserva.</p>
+
+      {/* Paso 2: servicios de ese tipo */}
+      <div class="step" data-step="service" hidden>
+        <ul class="minis">
+          {services.map((s) => (
+            <li data-kinds={(s.kind ?? []).join(' ')}>
+              <button class="mini" data-pick={s.calSlug} data-title={s.title}>
+                <span class="mini__media">{s.image && <Photo src={s.image} alt="" fit sizes="200px" />}</span>
+                <span class="mini__body">
+                  <span class="mini__title">{s.title}</span>
+                  <span class="mini__meta">{s.details}</span>
+                  <span class="mini__price">{s.options ? s.options.map((o) => `${o.label} ${o.price.replace('Desde ', '')}`).join(' · ') : s.price}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Paso 3: calendario */}
+      <div class="step" data-step="cal" hidden>
+        {ready ? (
+          <div id="cal-embed" class="modal__cal" data-cal-user={site.calUser}></div>
+        ) : (
+          <p class="modal__empty">Escribime a <a href={`mailto:${site.email}`} class="link-underline">{site.email}</a> y coordinamos la fecha.</p>
+        )}
+        <p class="modal__note">Te confirmo por mail cada reserva.</p>
+      </div>
     </div>
   </div>
 </Base>
@@ -117,21 +155,34 @@ const ready = Boolean(site.calUser);
   .modal__close { font-size: 1.1rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--line); }
   .modal__cal { min-height: 520px; outline: none; }
   .modal__cal :global(*:focus) { outline: none; }
-  .modal__chips { display: flex; gap: 0.4rem; overflow-x: auto; padding-bottom: 0.9rem; margin-bottom: 0.5rem; scrollbar-width: none; }
-  .modal__chips::-webkit-scrollbar { display: none; }
-  .chip {
-    flex: none; font-size: 0.8rem; padding: 0.45rem 0.9rem; border-radius: 999px;
-    border: 1px solid var(--line); color: #cfccc4; white-space: nowrap;
-    transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
-  }
-  .chip:hover { border-color: var(--fg); color: var(--fg); }
-  .chip.is-active { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .modal__back { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem; }
+  .modal__back:hover { color: var(--fg); }
+  .modal__back[hidden], .step[hidden] { display: none; }
+  .kinds { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+  .kind { position: relative; display: block; text-align: left; overflow: hidden; }
+  .kind__media { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--placeholder); }
+  .kind__media :global(img) { transition: transform 1.2s var(--ease), opacity 0.8s var(--ease); }
+  .kind:hover .kind__media :global(img) { transform: scale(1.04); }
+  .kind::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,0) 50%); pointer-events: none; }
+  .kind__label { position: absolute; left: 1.25rem; bottom: 2.6rem; z-index: 1; color: #fff; font-size: clamp(2.6rem, 6vw, 4.5rem); }
+  .kind__count { position: absolute; left: 1.3rem; bottom: 1.2rem; z-index: 1; color: rgba(255,255,255,.8); font-size: 0.8rem; letter-spacing: 0.06em; }
+  .minis { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .minis li[hidden] { display: none; }
+  .mini { width: 100%; display: grid; grid-template-columns: 84px 1fr; gap: 0.9rem; align-items: center; text-align: left; padding: 0.5rem; border: 1px solid var(--line); transition: border-color 0.3s var(--ease), background 0.3s var(--ease); }
+  .mini:hover { border-color: var(--fg); background: rgba(255,255,255,0.03); }
+  .mini__media { display: block; aspect-ratio: 1; overflow: hidden; background: var(--placeholder); }
+  .mini__body { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+  .mini__title { font-family: var(--serif); font-size: 1.3rem; line-height: 1.1; }
+  .mini__meta { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .mini__price { font-size: 0.85rem; }
   .modal__empty { color: #cfccc4; }
   .modal__note { margin: 0.75rem 0 0; font-size: 0.78rem; color: var(--muted); }
 
   @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) {
     .grid { grid-template-columns: 1fr; }
+    .minis { grid-template-columns: 1fr; }
+    .kind__media { aspect-ratio: 3 / 4; }
     .modal { padding: 0; }
     .modal__panel { max-height: 100svh; height: 100svh; border: 0; }
   }
@@ -165,18 +216,42 @@ const ready = Boolean(site.calUser);
     if (!modal) return;
     const el = modal.querySelector<HTMLElement>('#cal-embed');
     const title = modal.querySelector<HTMLElement>('[data-modal-title]')!;
+    const back = modal.querySelector<HTMLButtonElement>('[data-back]')!;
+    const steps = [...modal.querySelectorAll<HTMLElement>('[data-step]')];
+    const minis = [...modal.querySelectorAll<HTMLElement>('.minis li')];
     let lastFocus: HTMLElement | null = null;
+    let kind = '';
+    let history_: string[] = [];
 
-    const chips = [...modal.querySelectorAll<HTMLButtonElement>('[data-chip]')];
-    const open = (slug: string, name: string) => {
+    const show = (step: string) => {
+      steps.forEach((s) => (s.hidden = s.dataset.step !== step));
+      back.hidden = step === 'kind';
+      modal.querySelector('.modal__panel')?.scrollTo(0, 0);
+    };
+    const setUrl = (slug?: string) => {
+      const u = new URL(location.href);
+      if (slug) u.searchParams.set('s', slug); else u.searchParams.delete('s');
+      u.hash = '';
+      history.replaceState(history.state, '', u);
+    };
+    const openModal = () => {
       if (modal.hidden) lastFocus = document.activeElement as HTMLElement;
+      modal.hidden = false;
+      requestAnimationFrame(() => modal.classList.add('is-open'));
+      document.documentElement.style.overflow = 'hidden';
+    };
+
+    const goKind = () => { history_ = []; title.textContent = '¿Qué necesitás?'; show('kind'); };
+    const goServices = (k: string) => {
+      kind = k;
+      history_ = ['kind'];
+      title.textContent = k === 'video' ? 'Video' : 'Foto';
+      minis.forEach((li) => (li.hidden = !(li.dataset.kinds ?? '').split(' ').includes(k)));
+      show('service');
+    };
+    const goCal = (slug: string, name: string, from: 'service' | 'direct') => {
+      history_ = from === 'service' ? ['kind', 'service'] : ['kind'];
       title.textContent = name;
-      chips.forEach((c) => {
-        const on = c.dataset.chip === slug;
-        c.classList.toggle('is-active', on);
-        c.setAttribute('aria-selected', String(on));
-        if (on) c.scrollIntoView({ block: 'nearest', inline: 'center' });
-      });
       if (el) {
         setupCal();
         el.innerHTML = '';
@@ -186,55 +261,51 @@ const ready = Boolean(site.calUser);
           config: { layout: 'month_view', theme: 'dark' },
         });
       }
-      modal.hidden = false;
-      requestAnimationFrame(() => modal.classList.add('is-open'));
-      document.documentElement.style.overflow = 'hidden';
-      modal.querySelector<HTMLButtonElement>('[data-modal-close]')?.focus();
-      const u = new URL(location.href);
-      u.searchParams.set('s', slug);
-      history.replaceState(history.state, '', u);
+      show('cal');
+      setUrl(slug);
     };
     const close = () => {
       modal.classList.remove('is-open');
       document.documentElement.style.overflow = '';
       setTimeout(() => (modal.hidden = true), 300);
       lastFocus?.focus();
-      const u = new URL(location.href);
-      u.searchParams.delete('s');
-      u.hash = '';
-      history.replaceState(history.state, '', u);
+      setUrl();
     };
-    chips.forEach((c) => c.addEventListener('click', () => open(c.dataset.chip!, c.dataset.title!)));
 
+    back.addEventListener('click', () => {
+      const prev = history_.pop();
+      if (prev === 'service' && kind) goServices(kind);
+      else goKind();
+    });
+    modal.querySelectorAll<HTMLButtonElement>('[data-kind]').forEach((b) => b.addEventListener('click', () => goServices(b.dataset.kind!)));
+    modal.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => b.addEventListener('click', () => goCal(b.dataset.pick!, b.dataset.title!, 'service')));
     const cards = [...document.querySelectorAll<HTMLButtonElement>('[data-book]')];
-    cards.forEach((b) => b.addEventListener('click', () => open(b.dataset.book!, b.dataset.title!)));
+    cards.forEach((b) => b.addEventListener('click', () => { openModal(); goCal(b.dataset.book!, b.dataset.title!, 'direct'); }));
     modal.querySelector('[data-modal-close]')!.addEventListener('click', close);
     modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !modal.hidden) close(); };
     document.addEventListener('keydown', onKey);
+
+    // Botón general "Reservar": abre en el paso Foto / Video
+    const openGeneral = () => { openModal(); goKind(); };
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href$="#reservar"]');
+      if (!a) return;
+      e.preventDefault();
+      openGeneral();
+    };
+    document.addEventListener('click', onClick, true);
     document.addEventListener('astro:before-swap', () => {
       document.removeEventListener('keydown', onKey);
+      document.removeEventListener('click', onClick, true);
       document.documentElement.style.overflow = '';
     }, { once: true });
 
-    // Links con servicio (/reservar/?s=book-modelos) o el botón general "Reservar" (/reservar/#reservar)
-    // abren directo el calendario.
-    const fromUrl = () => {
-      const s = new URL(location.href).searchParams.get('s');
-      const card = cards.find((b) => b.dataset.book === s);
-      if (card) return open(card.dataset.book!, card.dataset.title!);
-      if (location.hash === '#reservar' && cards[0]) open(cards[0].dataset.book!, cards[0].dataset.title!);
-    };
-    fromUrl();
-    // Ya estando en esta página, los botones "Reservar" abren la ventana sin navegar
-    const onClick = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href$="#reservar"]');
-      if (!a || !cards[0]) return;
-      e.preventDefault();
-      open(cards[0].dataset.book!, cards[0].dataset.title!);
-    };
-    document.addEventListener('click', onClick, true);
-    document.addEventListener('astro:before-swap', () => document.removeEventListener('click', onClick, true), { once: true });
+    // Llegada desde otra página: con servicio (?s=...) va al calendario; con #reservar, al paso Foto / Video
+    const s = new URL(location.href).searchParams.get('s');
+    const card = cards.find((b) => b.dataset.book === s);
+    if (card) { openModal(); goCal(card.dataset.book!, card.dataset.title!, 'direct'); }
+    else if (location.hash === '#reservar') openGeneral();
   }
   document.addEventListener('astro:page-load', init);
 </script>

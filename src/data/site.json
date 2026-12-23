@@ -18,7 +18,10 @@
       "price": "Desde $280.000",
       "calSlug": "producciones-de-moda",
       "duration": "4 h",
-      "image": "https://images.pixieset.com/273934821/c139f5ed9e93d9b6f4509211ff8ad0c3-xxlarge.jpg"
+      "image": "https://images.pixieset.com/273934821/c139f5ed9e93d9b6f4509211ff8ad0c3-xxlarge.jpg",
+      "kind": [
+        "foto"
+      ]
     },
     {
       "title": "Campañas y lookbooks",
@@ -27,7 +30,10 @@
       "price": "Desde $280.000",
       "calSlug": "campana-marca",
       "duration": "4 h",
-      "image": "https://images.pixieset.com/967988101/ca48162bdd1273dc07f00debbdd3bd14-xxlarge.jpeg"
+      "image": "https://images.pixieset.com/967988101/ca48162bdd1273dc07f00debbdd3bd14-xxlarge.jpeg",
+      "kind": [
+        "foto"
+      ]
     },
     {
       "title": "Fashion films",
@@ -36,7 +42,10 @@
       "price": "Desde $360.000",
       "calSlug": "fashion-films",
       "duration": "4 h",
-      "image": "https://images.pixieset.com/230153711/c0cf32e9343cc5b0f04cca39bc8fe042-xxlarge.jpg"
+      "image": "https://images.pixieset.com/230153711/c0cf32e9343cc5b0f04cca39bc8fe042-xxlarge.jpg",
+      "kind": [
+        "video"
+      ]
     },
     {
       "title": "Books",
@@ -45,7 +54,10 @@
       "price": "Desde $135.000",
       "calSlug": "book-modelos",
       "duration": "2 h",
-      "image": "https://images.pixieset.com/188053711/3ab472abec433d4a1a53976bc7a2bda7-xxlarge.jpg"
+      "image": "https://images.pixieset.com/188053711/3ab472abec433d4a1a53976bc7a2bda7-xxlarge.jpg",
+      "kind": [
+        "foto"
+      ]
     },
     {
       "title": "Polaroids",
@@ -54,7 +66,10 @@
       "price": "Desde $55.000",
       "calSlug": "polaroids",
       "duration": "45 min",
-      "image": "https://images.pixieset.com/992153711/cbaab0cca005126e73d4948a6b21ef3d-xxlarge.jpeg"
+      "image": "https://images.pixieset.com/992153711/cbaab0cca005126e73d4948a6b21ef3d-xxlarge.jpeg",
+      "kind": [
+        "foto"
+      ]
     },
     {
       "title": "Retratos y fotos profesionales",
@@ -63,7 +78,10 @@
       "price": "Desde $85.000",
       "calSlug": "retratos",
       "duration": "1 h",
-      "image": "https://images.pixieset.com/380688101/47f97072196ffc82ae2fa7112f478215-xxlarge.jpeg"
+      "image": "https://images.pixieset.com/380688101/47f97072196ffc82ae2fa7112f478215-xxlarge.jpeg",
+      "kind": [
+        "foto"
+      ]
     },
     {
       "title": "Foto carnet",
@@ -72,7 +90,10 @@
       "price": "Desde $12.000",
       "calSlug": "foto-carnet",
       "duration": "15 min",
-      "image": "https://images.pixieset.com/050698101/5252e8572dfd887269c3134186b950a3-xxlarge.jpeg"
+      "image": "https://images.pixieset.com/050698101/5252e8572dfd887269c3134186b950a3-xxlarge.jpeg",
+      "kind": [
+        "foto"
+      ]
     },
     {
       "title": "Eventos",
@@ -98,7 +119,11 @@
           "price": "Desde $335.000"
         }
       ],
-      "image": "https://images.pixieset.com/137070221/fb032e53764f1b47af13e34e91b56ead-xxlarge.JPG"
+      "image": "https://images.pixieset.com/137070221/fb032e53764f1b47af13e34e91b56ead-xxlarge.JPG",
+      "kind": [
+        "foto",
+        "video"
+      ]
     },
     {
       "title": "Danza",
@@ -107,7 +132,10 @@
       "price": "$80.000 por hora",
       "calSlug": "danza",
       "duration": "1 h",
-      "image": "/video/la-guarida.jpg"
+      "image": "/video/la-guarida.jpg",
+      "kind": [
+        "video"
+      ]
     },
     {
       "title": "Música",
@@ -116,7 +144,10 @@
       "price": "Desde $160.000",
       "calSlug": "musica",
       "duration": "2 h",
-      "image": "/video/into-you.jpg"
+      "image": "/video/into-you.jpg",
+      "kind": [
+        "video"
+      ]
     },
     {
       "title": "Foto fija y backstage",
@@ -125,7 +156,10 @@
       "price": "Desde $180.000",
       "calSlug": "rodaje",
       "duration": "4 h",
-      "image": "https://images.pixieset.com/122788101/50e77550083ae78066d7136fd31a651e-xxlarge.jpg"
+      "image": "https://images.pixieset.com/122788101/50e77550083ae78066d7136fd31a651e-xxlarge.jpg",
+      "kind": [
+        "foto"
+      ]
     }
   ],
   "portrait": "",

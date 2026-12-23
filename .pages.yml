@@ -81,6 +81,10 @@ content:
           - { name: price, label: "Precio (ej. Desde $170.000)", type: string }
           - { name: duration, label: Duración corta, type: string }
           - { name: calSlug, label: "Evento de Cal.com (slug)", type: string }
+          - name: kind
+            label: "Tipo (para el selector Foto / Video)"
+            type: select
+            options: { multiple: true, values: [foto, video] }
           - name: options
             label: Opciones (solo si tiene variantes, ej. Eventos)
             type: object
