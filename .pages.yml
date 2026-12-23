@@ -85,6 +85,10 @@ content:
             label: "Tipo (para el selector Foto / Video)"
             type: select
             options: { multiple: true, values: [foto, video] }
+          - name: includes
+            label: Qué incluye
+            type: string
+            list: true
           - name: options
             label: Opciones (solo si tiene variantes, ej. Eventos)
             type: object
@@ -94,7 +98,7 @@ content:
               - { name: details, label: Detalle, type: string }
               - { name: price, label: Precio, type: string }
       - name: extras
-        label: Adicionales de edición
+        label: Adicionales
         type: object
         list: true
         fields:

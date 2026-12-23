@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import site from '../data/site.json';
 
-type Service = (typeof site.services)[number] & { options?: { label: string; details: string; price: string }[]; image?: string; kind?: string[] };
+type Service = (typeof site.services)[number] & { options?: { label: string; details: string; price: string }[]; image?: string; kind?: string[]; includes?: string[] };
 const services = site.services as Service[];
 const ready = Boolean(site.calUser);
 const pick = (slug: string) => services.find((s) => s.calSlug === slug)?.image ?? services[0]?.image ?? '';
@@ -12,7 +12,7 @@ const kinds = [
   { id: 'video', label: 'Video', image: pick('danza') },
 ];
 ---
-<Base title="Servicios y reservas" description={`Servicios y precios de ${site.name} en ${site.location}: moda, campañas, fashion films, books, retratos, eventos, danza y música.`}>
+<Base title="Servicios y reservas" description={`Servicios y precios de ${site.name} en ${site.location}: books, polaroids, retratos, campañas de moda, producto, fashion films, danza, contenido para marcas, videoclips, eventos y espectáculos.`}>
   <Fragment slot="head">
     <link rel="preconnect" href="https://app.cal.com" crossorigin />
     <link rel="preconnect" href="https://cal.com" crossorigin />
@@ -49,7 +49,7 @@ const kinds = [
     </ul>
 
     <details class="extras" data-reveal>
-      <summary>Adicionales de edición <span>+</span></summary>
+      <summary>Adicionales <span>+</span></summary>
       <ul>{site.extras.map((e) => <li><span>{e.label}</span><span>{e.price}</span></li>)}</ul>
     </details>
     <p class="note">{site.servicesNote}</p>
@@ -98,6 +98,12 @@ const kinds = [
 
       {/* Paso 3: calendario */}
       <div class="step" data-step="cal" hidden>
+        {services.map((s) => s.includes?.length ? (
+          <div class="incl" data-incl={s.calSlug} hidden>
+            <p class="incl__price">{s.options ? s.options.map((o) => `${o.label}: ${o.price}`).join(' · ') : s.price}</p>
+            <ul>{s.includes.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        ) : null)}
         {ready ? (
           <div class="calwrap" data-calwrap>
             <div class="calskel" aria-hidden="true">
@@ -179,6 +185,11 @@ const kinds = [
   @keyframes shimmer { to { background-position: -200% 0; } }
   @media (prefers-reduced-motion: reduce) { .calskel span { animation: none; } }
   .modal__cal :global(*:focus) { outline: none; }
+  .incl { margin: -0.4rem 0 1.4rem; }
+  .incl[hidden] { display: none; }
+  .incl__price { margin: 0 0 0.6rem; font-size: 0.95rem; }
+  .incl ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .incl li { font-size: 0.75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.7rem; }
   .modal__back { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem; }
   .modal__back:hover { color: var(--fg); }
   .modal__back[hidden], .step[hidden] { display: none; }
@@ -289,6 +300,7 @@ const kinds = [
     const goCal = (slug: string, name: string, from: 'service' | 'direct') => {
       history_ = from === 'service' ? ['kind', 'service'] : ['kind'];
       title.textContent = name;
+      modal.querySelectorAll<HTMLElement>('[data-incl]').forEach((n) => (n.hidden = n.dataset.incl !== slug));
       if (el) {
         setupCal();
         preloaded = true;

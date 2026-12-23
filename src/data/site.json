@@ -12,153 +12,249 @@
   "bio": "Soy Sol, fotógrafa y filmmaker en Buenos Aires. Moda, retrato, campañas, fashion films y eventos: te acompaño de la idea a la entrega, con dirección en set.",
   "services": [
     {
-      "title": "Producciones de moda",
-      "text": "Editorial completo, del concepto al retoque.",
-      "details": "4 h · 20 fotos",
-      "price": "Desde $280.000",
-      "calSlug": "producciones-de-moda",
-      "duration": "4 h",
-      "image": "https://images.pixieset.com/273934821/c139f5ed9e93d9b6f4509211ff8ad0c3-xxlarge.jpg",
-      "kind": [
-        "foto"
-      ]
-    },
-    {
-      "title": "Campañas y lookbooks",
-      "text": "Fotos para lanzamientos, redes y catálogo.",
-      "details": "4 h · 20 fotos",
-      "price": "Desde $280.000",
-      "calSlug": "campana-marca",
-      "duration": "4 h",
-      "image": "https://images.pixieset.com/967988101/ca48162bdd1273dc07f00debbdd3bd14-xxlarge.jpeg",
-      "kind": [
-        "foto"
-      ]
-    },
-    {
-      "title": "Fashion films",
-      "text": "Un video de moda con dirección y montaje.",
-      "details": "4 h · 1 video de 1 min",
-      "price": "Desde $360.000",
-      "calSlug": "fashion-films",
-      "duration": "4 h",
-      "image": "https://images.pixieset.com/230153711/c0cf32e9343cc5b0f04cca39bc8fe042-xxlarge.jpg",
-      "kind": [
-        "video"
-      ]
-    },
-    {
-      "title": "Books",
-      "text": "Para castings y agencias.",
-      "details": "2 h · 2-3 looks · 20 fotos",
-      "price": "Desde $135.000",
+      "title": "Book para modelos",
+      "text": "Para tu portfolio de agencias y castings.",
+      "details": "Inicial 1 h 30 · Completo 3 h",
+      "price": "Desde $165.000",
       "calSlug": "book-modelos",
-      "duration": "2 h",
+      "duration": "1 h 30 / 3 h",
       "image": "https://images.pixieset.com/188053711/3ab472abec433d4a1a53976bc7a2bda7-xxlarge.jpg",
       "kind": [
         "foto"
+      ],
+      "options": [
+        {
+          "label": "Inicial",
+          "details": "1 h 30 · 2 looks",
+          "price": "$165.000"
+        },
+        {
+          "label": "Completo",
+          "details": "3 h · 4 looks",
+          "price": "$230.000"
+        }
+      ],
+      "includes": [
+        "Dirección y acompañamiento",
+        "2 cambios de vestuario (Inicial) o 4 (Completo)",
+        "Edición en alta calidad",
+        "6 fotos por look, entrega digital"
       ]
     },
     {
-      "title": "Polaroids",
-      "text": "Digitals de agencia, sin retoque.",
-      "details": "45 min · 8-10 fotos",
-      "price": "Desde $55.000",
+      "title": "Polaroids / Digitals",
+      "text": "Fotos naturales para agencias.",
+      "details": "45 min",
+      "price": "$85.000",
       "calSlug": "polaroids",
       "duration": "45 min",
       "image": "https://images.pixieset.com/992153711/cbaab0cca005126e73d4948a6b21ef3d-xxlarge.jpeg",
       "kind": [
         "foto"
+      ],
+      "includes": [
+        "Fondo simple y luz natural o neutra",
+        "Rostro, perfil y cuerpo entero",
+        "Poses básicas",
+        "Entrega digital sin retoques excesivos"
       ]
     },
     {
-      "title": "Retratos y fotos profesionales",
-      "text": "Para tu marca personal.",
-      "details": "1 h · 8 fotos",
-      "price": "Desde $85.000",
+      "title": "Retratos y marca personal",
+      "text": "Tu imagen para redes, web y prensa.",
+      "details": "1 h 30",
+      "price": "$135.000",
       "calSlug": "retratos",
-      "duration": "1 h",
+      "duration": "1 h 30",
       "image": "https://images.pixieset.com/380688101/47f97072196ffc82ae2fa7112f478215-xxlarge.jpeg",
       "kind": [
         "foto"
+      ],
+      "includes": [
+        "Dirección durante la sesión",
+        "Variedad de poses y encuadres",
+        "Asesoramiento de imagen básico",
+        "Selección, edición y entrega digital"
       ]
     },
     {
-      "title": "Foto carnet",
-      "text": "Lista para cualquier trámite.",
-      "details": "15 min · archivo digital",
-      "price": "Desde $12.000",
-      "calSlug": "foto-carnet",
-      "duration": "15 min",
-      "image": "https://images.pixieset.com/050698101/5252e8572dfd887269c3134186b950a3-xxlarge.jpeg",
+      "title": "Campañas y producciones de moda",
+      "text": "Para marcas y equipos con dirección creativa propia.",
+      "details": "1, 2 o 3 h",
+      "price": "Desde $120.000",
+      "calSlug": "producciones-de-moda",
+      "duration": "1-3 h",
+      "image": "https://images.pixieset.com/273934821/c139f5ed9e93d9b6f4509211ff8ad0c3-xxlarge.jpg",
       "kind": [
         "foto"
+      ],
+      "options": [
+        {
+          "label": "1 h",
+          "details": "12 fotos",
+          "price": "$120.000"
+        },
+        {
+          "label": "2 h",
+          "details": "24 fotos",
+          "price": "$240.000"
+        },
+        {
+          "label": "3 h",
+          "details": "36 fotos",
+          "price": "$360.000"
+        }
+      ],
+      "includes": [
+        "Fotografía durante la producción",
+        "Guía de poses",
+        "Todo el material con marca de agua para elegir",
+        "12 fotos editadas por hora, entrega digital"
+      ]
+    },
+    {
+      "title": "Fotografía de producto",
+      "text": "Productos, prendas y accesorios para tiendas y redes.",
+      "details": "2 h",
+      "price": "$145.000",
+      "calSlug": "producto",
+      "duration": "2 h",
+      "image": "https://images.pixieset.com/967988101/ceb8038f18de74bb9bb73b4607db67e0-xxlarge.jpeg",
+      "kind": [
+        "foto"
+      ],
+      "includes": [
+        "Preparación y composición",
+        "Iluminación",
+        "Fotos individuales y de detalle",
+        "Edición y entrega lista para tienda online y redes"
+      ]
+    },
+    {
+      "title": "Fashion film",
+      "text": "Moda, movimiento y lenguaje de cine.",
+      "details": "Por hora de rodaje",
+      "price": "$120.000 / h",
+      "calSlug": "fashion-films",
+      "duration": "Por hora",
+      "image": "https://images.pixieset.com/230153711/c0cf32e9343cc5b0f04cca39bc8fe042-xxlarge.jpg",
+      "kind": [
+        "video"
+      ],
+      "includes": [
+        "Charla previa sobre la idea",
+        "Dirección audiovisual",
+        "Registro de video",
+        "Edición de imagen y sonido · 1 pieza final"
+      ]
+    },
+    {
+      "title": "Video de danza",
+      "text": "Coreografías e interpretaciones en clave de cine.",
+      "details": "Por hora de rodaje",
+      "price": "$120.000 / h",
+      "calSlug": "danza",
+      "duration": "Por hora",
+      "image": "/video/la-guarida.jpg",
+      "kind": [
+        "video"
+      ],
+      "includes": [
+        "Charla previa sobre la idea",
+        "Dirección audiovisual",
+        "Registro de video",
+        "Edición de imagen y sonido · 1 pieza final"
+      ]
+    },
+    {
+      "title": "Contenido para marcas",
+      "text": "Reels y video para productos y colecciones.",
+      "details": "2 h · hasta 3 reels",
+      "price": "$180.000",
+      "calSlug": "contenido-marcas",
+      "duration": "2 h",
+      "image": "https://images.pixieset.com/967988101/ca48162bdd1273dc07f00debbdd3bd14-xxlarge.jpeg",
+      "kind": [
+        "video"
+      ],
+      "includes": [
+        "Planificación de contenido",
+        "Grabación",
+        "Edición de hasta 3 reels verticales",
+        "Música y formatos para redes · entrega digital"
+      ]
+    },
+    {
+      "title": "Videoclips y proyectos musicales",
+      "text": "Una propuesta visual para tu música.",
+      "details": "Según el proyecto",
+      "price": "A cotizar",
+      "calSlug": "musica",
+      "duration": "A definir",
+      "image": "/video/into-you.jpg",
+      "kind": [
+        "video"
+      ],
+      "includes": [
+        "Charla previa para conocer tu idea",
+        "Cotización según proyecto y rodaje",
+        "Planificación y coordinación",
+        "Registro, edición y entrega en alta calidad"
       ]
     },
     {
       "title": "Eventos",
-      "text": "Foto y video documental.",
-      "details": "3 h",
-      "price": "Desde $175.000",
+      "text": "Eventos sociales, culturales y corporativos.",
+      "details": "Por hora",
+      "price": "$140.000 / h",
       "calSlug": "eventos",
-      "duration": "3 h",
-      "options": [
-        {
-          "label": "Foto",
-          "details": "20 fotos",
-          "price": "Desde $175.000"
-        },
-        {
-          "label": "Video",
-          "details": "video resumen",
-          "price": "Desde $220.000"
-        },
-        {
-          "label": "Foto y video",
-          "details": "20 fotos + video",
-          "price": "Desde $335.000"
-        }
-      ],
+      "duration": "Por hora",
       "image": "https://images.pixieset.com/137070221/fb032e53764f1b47af13e34e91b56ead-xxlarge.JPG",
       "kind": [
-        "foto",
-        "video"
-      ]
-    },
-    {
-      "title": "Danza",
-      "text": "Dance films y performance.",
-      "details": "Por hora · videos por alumna o grupo",
-      "price": "$80.000 por hora",
-      "calSlug": "danza",
-      "duration": "1 h",
-      "image": "/video/la-guarida.jpg",
-      "kind": [
-        "video"
-      ]
-    },
-    {
-      "title": "Música",
-      "text": "Live sessions, videoclips y shows.",
-      "details": "2 h · 1 video",
-      "price": "Desde $160.000",
-      "calSlug": "musica",
-      "duration": "2 h",
-      "image": "/video/into-you.jpg",
-      "kind": [
-        "video"
+        "foto"
+      ],
+      "includes": [
+        "Cobertura del evento",
+        "Momentos principales, personas y detalles",
+        "Selección y edición",
+        "Entrega digital"
       ]
     },
     {
       "title": "Foto fija y backstage",
-      "text": "Still y backstage de rodajes.",
-      "details": "4 h · fotos editadas",
-      "price": "Desde $180.000",
+      "text": "El detrás de escena de rodajes y campañas.",
+      "details": "Por hora",
+      "price": "$120.000 / h",
       "calSlug": "rodaje",
-      "duration": "4 h",
+      "duration": "Por hora",
       "image": "https://images.pixieset.com/122788101/50e77550083ae78066d7136fd31a651e-xxlarge.jpg",
       "kind": [
         "foto"
+      ],
+      "includes": [
+        "Registro del detrás de escena",
+        "Equipo, proceso creativo y momentos destacados",
+        "Selección y edición",
+        "Entrega digital"
+      ]
+    },
+    {
+      "title": "Espectáculos y performance",
+      "text": "Danza y artes escénicas en foto y video.",
+      "details": "Por hora",
+      "price": "$150.000 / h",
+      "calSlug": "espectaculos",
+      "duration": "Por hora",
+      "image": "/video/entrada-xv.jpg",
+      "kind": [
+        "foto",
+        "video"
+      ],
+      "includes": [
+        "Foto y/o video de funciones, ensayos y shows",
+        "Movimiento, expresión y momentos clave",
+        "Selección y edición",
+        "Entrega digital"
       ]
     }
   ],
@@ -172,32 +268,24 @@
   "contactText": "Fotos y video en Buenos Aires. Contame tu idea, fecha y lugar.",
   "footerLine": "PHBYSOLL · Fotógrafa y filmmaker · Buenos Aires",
   "servicesIntro": "Elegí tu servicio y reservá tu fecha.",
-  "servicesNote": "Precios a diciembre de 2026, sujetos a cambios. No incluyen viáticos, estudio, maquillaje, estilismo, horas extra ni derechos de uso publicitario.",
+  "servicesNote": "Precios a diciembre de 2026, sujetos a cambios. No incluyen viáticos, estudio ni derechos de uso publicitario.",
   "servicesClosing": "¿Tenés una idea? La llevamos a imagen.",
   "extras": [
     {
-      "label": "Foto extra con color y luz",
-      "price": "$6.000 por foto"
+      "label": "Maquillaje y pelo",
+      "price": "$80.000"
     },
     {
-      "label": "Retoque intermedio",
-      "price": "$24.000 por foto"
+      "label": "Asesoría de imagen",
+      "price": "$80.000"
     },
     {
-      "label": "Retoque avanzado",
-      "price": "$45.000 por foto"
+      "label": "10 fotos editadas",
+      "price": "$40.000"
     },
     {
-      "label": "Montaje de video",
-      "price": "$24.000 por min"
-    },
-    {
-      "label": "Colorización",
-      "price": "$12.000 por min"
-    },
-    {
-      "label": "Sonido",
-      "price": "$15.000 por min"
+      "label": "20 fotos editadas",
+      "price": "$65.000"
     }
   ],
   "process": [
