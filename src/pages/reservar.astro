@@ -13,6 +13,11 @@ const kinds = [
 ];
 ---
 <Base title="Servicios y reservas" description={`Servicios y precios de ${site.name} en ${site.location}: moda, campañas, fashion films, books, retratos, eventos, danza y música.`}>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://app.cal.com" crossorigin />
+    <link rel="preconnect" href="https://cal.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.cal.com" />
+  </Fragment>
   <section class="book wrap">
     <h1 class="display book__title" data-reveal>Servicios <em>&amp; reservas</em></h1>
     <p class="book__lead" data-reveal>{site.servicesIntro}</p>
@@ -94,7 +99,13 @@ const kinds = [
       {/* Paso 3: calendario */}
       <div class="step" data-step="cal" hidden>
         {ready ? (
-          <div id="cal-embed" class="modal__cal" data-cal-user={site.calUser}></div>
+          <div class="calwrap" data-calwrap>
+            <div class="calskel" aria-hidden="true">
+              <div class="calskel__head"><span></span><span></span></div>
+              <div class="calskel__grid">{Array.from({ length: 35 }).map(() => <span></span>)}</div>
+            </div>
+            <div id="cal-embed" class="modal__cal" data-cal-user={site.calUser}></div>
+          </div>
         ) : (
           <p class="modal__empty">Escribime a <a href={`mailto:${site.email}`} class="link-underline">{site.email}</a> y coordinamos la fecha.</p>
         )}
@@ -153,7 +164,20 @@ const kinds = [
   .modal__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
   .modal__title { font-size: clamp(1.6rem, 3vw, 2.4rem); margin: 0; }
   .modal__close { font-size: 1.1rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--line); }
-  .modal__cal { min-height: 520px; outline: none; }
+  .calwrap { position: relative; min-height: 520px; }
+  .modal__cal { position: relative; z-index: 1; min-height: 520px; outline: none; }
+  .calskel { position: absolute; inset: 0; z-index: 0; padding: 0.5rem 0; opacity: 0; transition: opacity 0.3s var(--ease); pointer-events: none; }
+  .calwrap.is-loading .calskel { opacity: 1; }
+  .calwrap.is-loading .modal__cal { opacity: 0; }
+  .modal__cal { transition: opacity 0.4s var(--ease); }
+  .calskel__head { display: flex; justify-content: space-between; margin-bottom: 1.5rem; }
+  .calskel__head span { display: block; height: 18px; width: 140px; border-radius: 4px; }
+  .calskel__head span + span { width: 70px; }
+  .calskel__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; max-width: 520px; }
+  .calskel__grid span { aspect-ratio: 1; border-radius: 6px; }
+  .calskel span { background: linear-gradient(90deg, rgba(255,255,255,.04) 0%, rgba(255,255,255,.09) 50%, rgba(255,255,255,.04) 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .calskel span { animation: none; } }
   .modal__cal :global(*:focus) { outline: none; }
   .modal__back { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem; }
   .modal__back:hover { color: var(--fg); }
@@ -208,7 +232,20 @@ const kinds = [
       hideEventTypeDetails: true,
       layout: 'month_view',
     });
+    const done = () => document.querySelector('[data-calwrap]')?.classList.remove('is-loading');
+    cal().ns[NS]('on', { action: 'linkReady', callback: done });
+    cal().ns[NS]('on', { action: 'linkFailed', callback: done });
     ready = true;
+  }
+
+  // Precarga: baja embed.js y la app de reservas de Cal en segundo plano apenas la página queda libre,
+  // así al elegir un servicio el calendario aparece casi al instante (el navegador ya tiene todo en caché).
+  let preloaded = false;
+  function preloadCal(user: string, slug: string) {
+    if (preloaded || !cal()) return;
+    preloaded = true;
+    setupCal();
+    cal().ns[NS]('preload', { calLink: `${user}/${slug}` });
   }
 
   function init() {
@@ -254,6 +291,11 @@ const kinds = [
       title.textContent = name;
       if (el) {
         setupCal();
+        preloaded = true;
+        const wrap = el.parentElement;
+        wrap?.classList.add('is-loading');
+        // Red de seguridad: si Cal no avisa que cargó, mostramos el calendario igual.
+        setTimeout(() => wrap?.classList.remove('is-loading'), 9000);
         el.innerHTML = '';
         cal().ns[NS]('inline', {
           elementOrSelector: '#cal-embed',
@@ -306,6 +348,15 @@ const kinds = [
     const card = cards.find((b) => b.dataset.book === s);
     if (card) { openModal(); goCal(card.dataset.book!, card.dataset.title!, 'direct'); }
     else if (location.hash === '#reservar') openGeneral();
+
+    if (el?.dataset.calUser && cards[0]) {
+      const go = () => preloadCal(el.dataset.calUser!, cards[0].dataset.book!);
+      const idle = (window as any).requestIdleCallback as ((cb: () => void, o?: { timeout: number }) => void) | undefined;
+      if (idle) idle(go, { timeout: 2500 }); else setTimeout(go, 1200);
+      // Si el usuario se adelanta (toca Foto/Video o una tarjeta), arrancamos ya.
+      modal.addEventListener('pointerdown', go, { once: true, capture: true });
+      cards.forEach((b) => b.addEventListener('pointerenter', go, { once: true }));
+    }
   }
   document.addEventListener('astro:page-load', init);
 </script>

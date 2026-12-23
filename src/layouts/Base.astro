@@ -4,6 +4,8 @@ import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import site from '../data/site.json';
+import interUrl from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
+import serifUrl from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -42,7 +44,8 @@ const jsonLd = {
     <meta name="theme-color" content="#0b0b0a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preconnect" href="https://images.pixieset.com" />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifUrl} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />
@@ -68,6 +71,7 @@ const jsonLd = {
       };
     </script>
     <ClientRouter />
+    <slot name="head" />
   </head>
   <body>
     <a class="sr-only" href="#main">Saltar al contenido</a>

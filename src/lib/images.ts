@@ -1,5 +1,6 @@
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { createHash } from 'node:crypto';
 
 export interface ResolvedImage {
   src: string;
@@ -15,7 +16,27 @@ const uploads = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 );
 
-// Pixieset ya sirve cada foto en varios tamaños (lado largo en px).
+// Fotos de Pixieset descargadas antes del build por scripts/fetch-images.mjs (mismo nombre: hash del URL base).
+const remote = import.meta.glob<{ default: ImageMetadata }>('/src/assets/remote/*.{jpg,png,webp}', { eager: true });
+const remoteKey = (base: string) => createHash('sha1').update(base).digest('hex').slice(0, 16);
+
+async function optimize(meta: ImageMetadata, widths: number[]): Promise<ResolvedImage> {
+  const img = await getImage({
+    src: meta,
+    widths: widths.filter((w) => w < meta.width).concat(meta.width),
+    format: 'webp',
+    quality: 80,
+  });
+  return {
+    src: img.src,
+    srcset: img.srcSet.attribute,
+    width: meta.width,
+    height: meta.height,
+    ratio: meta.width / meta.height,
+  };
+}
+
+// Si una foto no se pudo descargar, la tomamos de Pixieset, que sirve cada foto en varios tamaños (lado largo en px). cada foto en varios tamaños (lado largo en px).
 const PIXIESET_SIZES: Array<[string, number]> = [
   ['large', 640],
   ['xlarge', 1024],
@@ -32,6 +53,9 @@ export async function resolveImage(src: string, ratioHint?: number): Promise<Res
   const pix = src.match(PIXIESET_RE);
   if (pix) {
     const [, base, ext] = pix;
+    const e = ext.toLowerCase() === 'jpeg' ? 'jpg' : ext.toLowerCase();
+    const local = remote[`/src/assets/remote/${remoteKey(base)}.${e}`];
+    if (local) return optimize(local.default, [480, 800, 1200]);
     const ratio = ratioHint && ratioHint > 0 ? ratioHint : 1.5;
     const dims = (long: number) =>
       ratio >= 1 ? { w: long, h: Math.round(long / ratio) } : { w: Math.round(long * ratio), h: long };
@@ -42,20 +66,7 @@ export async function resolveImage(src: string, ratioHint?: number): Promise<Res
 
   const mod = uploads[normalizeLocal(src)];
   if (mod) {
-    const meta = mod.default;
-    const img = await getImage({
-      src: meta,
-      widths: [480, 800, 1200, 1800, 2400].filter((w) => w <= meta.width),
-      format: 'webp',
-      quality: 82,
-    });
-    return {
-      src: img.src,
-      srcset: img.srcSet.attribute,
-      width: meta.width,
-      height: meta.height,
-      ratio: meta.width / meta.height,
-    };
+    return optimize(mod.default, [480, 800, 1200, 1800]);
   }
 
   const ratio = ratioHint && ratioHint > 0 ? ratioHint : 1.5;
