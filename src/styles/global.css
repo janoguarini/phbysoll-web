@@ -73,15 +73,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Grano de película sutil */
 .grain {
-  position: fixed; inset: -50%; z-index: 90; pointer-events: none;
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 0.9s steps(4) infinite;
-}
-@keyframes grain {
-  25% { transform: translate(-3%, 2%); }
-  50% { transform: translate(2%, -3%); }
-  75% { transform: translate(-2%, -1%); }
+  /* Textura fija (PNG chico, ya dibujado): antes era un filtro SVG animado que recalculaba toda la pantalla. */
+  position: fixed; inset: 0; z-index: 90; pointer-events: none;
+  opacity: 0.05;
+  background: url('/grain.png') repeat;
+  background-size: 110px;
 }
 
 /* Cursor personalizado */
@@ -100,7 +96,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .cursor.is-on span { transform: scale(1); }
 @media (hover: none), (pointer: coarse) { .cursor { display: none; } }
-@media (prefers-reduced-motion: reduce) { .grain { animation: none; } }
+
 
 /* Botones */
 .btn {

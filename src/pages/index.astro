@@ -25,7 +25,7 @@ const tiles = site.services.filter((s) => ['producciones-de-moda', 'fashion-film
     <div class="hero__slides">
       {slides.map(({ t, src }, i) => (
         <a href={url(t)} class:list={['hero__slide', { 'is-active': i === 0 }]} data-slide aria-hidden={i !== 0} tabindex={i === 0 ? 0 : -1}>
-          <Photo src={src} alt="" fit eager={i === 0} sizes="100vw" class="hero__bg" />
+          <Photo src={src} alt="" fit eager={i === 0} sizes="120px" class="hero__bg" />
           <Photo src={src} alt={t.data.title} fit eager={i === 0} sizes="100vw" class="hero__img" />
         </a>
       ))}
@@ -101,12 +101,13 @@ const tiles = site.services.filter((s) => ['producciones-de-moda', 'fashion-film
 <style>
   .hero { touch-action: pan-y; position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--placeholder); }
   .hero__slides, .hero__slide { position: absolute; inset: 0; }
+  /* Las fotos que no se están mostrando no se dibujan (antes se componían todas, una encima de otra). */
   .hero__slide {
-    opacity: 0;
-    transition: opacity 1.6s var(--ease);
+    opacity: 0; visibility: hidden;
+    transition: opacity 1.6s var(--ease), visibility 0s linear 1.6s;
   }
   .hero__slide :global(img) { transform: scale(1.06); transition: transform 7s linear, opacity 0.8s var(--ease); }
-  .hero__slide.is-active { opacity: 1; z-index: 1; }
+  .hero__slide.is-active { opacity: 1; visibility: visible; z-index: 1; transition: opacity 1.6s var(--ease), visibility 0s; }
   .hero__slide.is-active :global(img) { transform: scale(1); }
   .hero__slide :global(.hero__bg) { display: none; }
   /* Pantallas verticales: la foto se ve completa y el fondo se rellena con la misma foto desenfocada */

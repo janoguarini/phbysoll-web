@@ -9,7 +9,8 @@ const SITE_URL = process.env.SITE_URL || 'https://phbysoll.com';
 export default defineConfig({
   site: SITE_URL,
   integrations: [sitemap()],
-  prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
+  // Precarga la página al pasar el mouse o tocar un link: rápido sin gastar datos en páginas que nadie abre.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   image: {
     // Las fotos se pueden subir desde el panel (quedan en src/assets/uploads) y Astro las optimiza.
     domains: ['images.pixieset.com'],
