@@ -9,12 +9,14 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(ROOT, 'src/assets/remote');
 const SOURCES = ['src/content', 'src/data'];
-const RE = /https:\/\/images\.pixieset\.com\/[^\s"')]+?-(?:thumb|small|medium|large|xlarge|xxlarge)\.(?:jpe?g|png|webp)/gi;
-const BASE_RE = /^(.+)-(?:thumb|small|medium|large|xlarge|xxlarge)\.(\w+)$/;
+const RE = /https:\/\/images\.pixieset\.com\/[^\s"')]+?-(?:thumb|small|medium|large|xlarge|xxlarge|cover)\.(?:jpe?g|png|webp)/gi;
+const BASE_RE = /^(.+)-(thumb|small|medium|large|xlarge|xxlarge|cover)\.(\w+)$/;
 // Del tamaño más grande al más chico: las portadas de Pixieset no siempre tienen -xxlarge.
 const SIZES = ['xxlarge', 'xlarge', 'large'];
-const CONCURRENCY = 8;
+const CONCURRENCY = 6;
+const RETRIES = 3;
 
+export const fileExt = (ext) => (ext.toLowerCase() === 'jpeg' ? 'jpg' : ext.toLowerCase());
 export const keyFor = (base) => createHash('sha1').update(base).digest('hex').slice(0, 16);
 
 async function walk(dir) {
@@ -31,14 +33,22 @@ async function exists(p) {
   try { return (await stat(p)).size > 0; } catch { return false; }
 }
 
-async function download(base, ext) {
-  for (const size of SIZES) {
-    try {
-      const res = await fetch(`${base}-${size}.${ext}`, { signal: AbortSignal.timeout(20000) });
-      if (!res.ok) continue;
-      const buf = Buffer.from(await res.arrayBuffer());
-      if (buf.length > 1000) return buf;
-    } catch { /* probamos el tamaño siguiente */ }
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ext va tal cual está en el contenido: Pixieset distingue mayúsculas (.PNG, .JPG) y .jpeg de .jpg.
+async function download(base, ext, sizes) {
+  for (const size of sizes) {
+    for (let i = 0; i < RETRIES; i++) {
+      try {
+        const res = await fetch(`${base}-${size}.${ext}`, { signal: AbortSignal.timeout(45000) });
+        if (res.status === 404) break; // ese tamaño no existe: probamos el siguiente
+        if (res.ok) {
+          const buf = Buffer.from(await res.arrayBuffer());
+          if (buf.length > 1000) return buf;
+        }
+      } catch { /* error de red: reintentamos */ }
+      await sleep(800 * (i + 1));
+    }
   }
   return null;
 }
@@ -50,8 +60,10 @@ async function main() {
 
   const jobs = new Map();
   for (const u of urls) {
-    const [, base, ext] = u.match(BASE_RE);
-    jobs.set(keyFor(base), { base, ext: ext.toLowerCase() === 'jpeg' ? 'jpg' : ext.toLowerCase() });
+    const [, base, size, ext] = u.match(BASE_RE);
+    // Las portadas (-cover) son un recorte propio: se bajan tal cual.
+    const sizes = size === 'cover' ? ['cover'] : SIZES;
+    jobs.set(keyFor(`${base}-${size === 'cover' ? 'cover' : ''}`), { base, ext, sizes });
   }
 
   await mkdir(OUT, { recursive: true });
@@ -59,11 +71,11 @@ async function main() {
   const queue = [...jobs];
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
     while (queue.length) {
-      const [key, { base, ext }] = queue.shift();
-      const file = path.join(OUT, `${key}.${ext}`);
+      const [key, { base, ext, sizes }] = queue.shift();
+      const file = path.join(OUT, `${key}.${fileExt(ext)}`);
       if (await exists(file)) { cached++; continue; }
-      const buf = await download(base, ext);
-      if (buf) { await writeFile(file, buf); ok++; } else failed++;
+      const buf = await download(base, ext, sizes);
+      if (buf) { await writeFile(file, buf); ok++; } else { failed++; console.warn(`[fotos] no se pudo bajar ${base}-${sizes[0]}.${ext}`); }
     }
   }));
   console.log(`[fotos] ${jobs.size} fotos: ${ok} descargadas, ${cached} ya estaban, ${failed} quedan enlazadas a Pixieset`);

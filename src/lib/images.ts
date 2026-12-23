@@ -49,12 +49,19 @@ function normalizeLocal(src: string) {
   return clean.startsWith('/src/') ? clean : `/src/assets/uploads${clean.replace(/^\/assets\/uploads/, '')}`;
 }
 
+const COVER_RE = /^(https:\/\/images\.pixieset\.com\/.+)-cover\.(\w+)$/;
+const fileExt = (ext: string) => (ext.toLowerCase() === 'jpeg' ? 'jpg' : ext.toLowerCase());
+
 export async function resolveImage(src: string, ratioHint?: number): Promise<ResolvedImage> {
+  const cover = src.match(COVER_RE);
+  if (cover) {
+    const local = remote[`/src/assets/remote/${remoteKey(`${cover[1]}-cover`)}.${fileExt(cover[2])}`];
+    if (local) return optimize(local.default, [480, 800, 1200]);
+  }
   const pix = src.match(PIXIESET_RE);
   if (pix) {
     const [, base, ext] = pix;
-    const e = ext.toLowerCase() === 'jpeg' ? 'jpg' : ext.toLowerCase();
-    const local = remote[`/src/assets/remote/${remoteKey(base)}.${e}`];
+    const local = remote[`/src/assets/remote/${remoteKey(`${base}-`)}.${fileExt(ext)}`];
     if (local) return optimize(local.default, [480, 800, 1200]);
     const ratio = ratioHint && ratioHint > 0 ? ratioHint : 1.5;
     const dims = (long: number) =>
