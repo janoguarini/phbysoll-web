@@ -23,7 +23,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       {links.slice(3).map((l) => (
         <a href={l.href} class:list={['nav__link', { 'is-active': isActive(l.href) }]}>{l.label}</a>
       ))}
-      <a href={cta.href} class:list={['nav__cta', { 'is-active': isActive(cta.href) }]}>Reservar</a>
+      <a href="/reservar/#reservar" class:list={['nav__cta', { 'is-active': isActive(cta.href) }]}>Reservar</a>
     </nav>
     <button class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
       <span class="sr-only">Menú</span>

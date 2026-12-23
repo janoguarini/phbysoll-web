@@ -51,6 +51,11 @@ const ready = Boolean(site.calUser);
         <p class="display modal__title" id="modal-title" data-modal-title></p>
         <button class="modal__close" data-modal-close aria-label="Cerrar">✕</button>
       </header>
+      <div class="modal__chips" role="tablist" aria-label="Servicio">
+        {services.map((s) => (
+          <button class="chip" role="tab" data-chip={s.calSlug} data-title={s.title}>{s.title}</button>
+        ))}
+      </div>
       {ready ? (
         <div id="cal-embed" class="modal__cal" data-cal-user={site.calUser}></div>
       ) : (
@@ -110,7 +115,17 @@ const ready = Boolean(site.calUser);
   .modal__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
   .modal__title { font-size: clamp(1.6rem, 3vw, 2.4rem); margin: 0; }
   .modal__close { font-size: 1.1rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--line); }
-  .modal__cal { min-height: 520px; }
+  .modal__cal { min-height: 520px; outline: none; }
+  .modal__cal :global(*:focus) { outline: none; }
+  .modal__chips { display: flex; gap: 0.4rem; overflow-x: auto; padding-bottom: 0.9rem; margin-bottom: 0.5rem; scrollbar-width: none; }
+  .modal__chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none; font-size: 0.8rem; padding: 0.45rem 0.9rem; border-radius: 999px;
+    border: 1px solid var(--line); color: #cfccc4; white-space: nowrap;
+    transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+  .chip:hover { border-color: var(--fg); color: var(--fg); }
+  .chip.is-active { background: var(--fg); color: var(--bg); border-color: var(--fg); }
   .modal__empty { color: #cfccc4; }
   .modal__note { margin: 0.75rem 0 0; font-size: 0.78rem; color: var(--muted); }
 
@@ -152,9 +167,16 @@ const ready = Boolean(site.calUser);
     const title = modal.querySelector<HTMLElement>('[data-modal-title]')!;
     let lastFocus: HTMLElement | null = null;
 
+    const chips = [...modal.querySelectorAll<HTMLButtonElement>('[data-chip]')];
     const open = (slug: string, name: string) => {
-      lastFocus = document.activeElement as HTMLElement;
+      if (modal.hidden) lastFocus = document.activeElement as HTMLElement;
       title.textContent = name;
+      chips.forEach((c) => {
+        const on = c.dataset.chip === slug;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-selected', String(on));
+        if (on) c.scrollIntoView({ block: 'nearest', inline: 'center' });
+      });
       if (el) {
         setupCal();
         el.innerHTML = '';
@@ -179,8 +201,10 @@ const ready = Boolean(site.calUser);
       lastFocus?.focus();
       const u = new URL(location.href);
       u.searchParams.delete('s');
+      u.hash = '';
       history.replaceState(history.state, '', u);
     };
+    chips.forEach((c) => c.addEventListener('click', () => open(c.dataset.chip!, c.dataset.title!)));
 
     const cards = [...document.querySelectorAll<HTMLButtonElement>('[data-book]')];
     cards.forEach((b) => b.addEventListener('click', () => open(b.dataset.book!, b.dataset.title!)));
@@ -193,10 +217,24 @@ const ready = Boolean(site.calUser);
       document.documentElement.style.overflow = '';
     }, { once: true });
 
-    // Links desde otras páginas (/reservar/?s=book-modelos) abren directo el calendario
-    const fromUrl = new URL(location.href).searchParams.get('s');
-    const card = cards.find((b) => b.dataset.book === fromUrl);
-    if (card) open(card.dataset.book!, card.dataset.title!);
+    // Links con servicio (/reservar/?s=book-modelos) o el botón general "Reservar" (/reservar/#reservar)
+    // abren directo el calendario.
+    const fromUrl = () => {
+      const s = new URL(location.href).searchParams.get('s');
+      const card = cards.find((b) => b.dataset.book === s);
+      if (card) return open(card.dataset.book!, card.dataset.title!);
+      if (location.hash === '#reservar' && cards[0]) open(cards[0].dataset.book!, cards[0].dataset.title!);
+    };
+    fromUrl();
+    // Ya estando en esta página, los botones "Reservar" abren la ventana sin navegar
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href$="#reservar"]');
+      if (!a || !cards[0]) return;
+      e.preventDefault();
+      open(cards[0].dataset.book!, cards[0].dataset.title!);
+    };
+    document.addEventListener('click', onClick, true);
+    document.addEventListener('astro:before-swap', () => document.removeEventListener('click', onClick, true), { once: true });
   }
   document.addEventListener('astro:page-load', init);
 </script>

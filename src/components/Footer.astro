@@ -7,7 +7,7 @@ const showCta = !Astro.url.pathname.startsWith('/reservar');
 <footer class="footer wrap">
   {showCta && (<div class="footer__cta" data-reveal>
     <p class="eyebrow">{site.servicesClosing}</p>
-    <a href="/reservar/" class="footer__big display">Reservar <em>→</em></a>
+    <a href={"/reservar/#reservar"} class="footer__big display">Reservar <em>→</em></a>
   </div>)}
   <div class="footer__row">
     <span>© {year} {site.footerLine}</span>
